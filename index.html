@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VIP Gala Birthday Celebration — Leonard at 40: The Golden Chapter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold-light: #fef08a;
+            --gold-mid: #eab308;
+            --gold-dark: #a16207;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #05060a;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-royal {
+            font-family: 'Cinzel', serif;
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #fef08a 0%, #f59e0b 45%, #fde047 75%, #b45309 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-frame {
+            position: relative;
+            padding: 6px;
+            border-radius: 1.5rem;
+            background: linear-gradient(135deg, #fde047, #b45309, #fef08a, #92400e, #facc15);
+            box-shadow: 0 0 50px rgba(234, 179, 8, 0.35), inset 0 0 20px rgba(254, 240, 138, 0.5);
+        }
+
+        .gold-frame-inner {
+            border-radius: 1.25rem;
+            overflow: hidden;
+            background: #0b0d14;
+            position: relative;
+        }
+
+        .corner-ornament {
+            position: absolute;
+            width: 28px;
+            height: 28px;
+            border-color: #fef08a;
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen relative selection:bg-amber-400 selection:text-slate-950">
+
+    <!-- Full-Screen Interactive Fireworks Canvas -->
+    <canvas id="fireworksCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-10"></canvas>
+
+    <!-- Ambient Desert-Night Radial Glow -->
+    <div class="fixed inset-0 pointer-events-none z-0 bg-[radial-gradient(circle_at_50%_20%,rgba(234,179,8,0.12),transparent_60%)]"></div>
+
+    <!-- Top Navigation & Fireworks / Music Controls -->
+    <header class="relative z-20 border-b border-amber-500/20 bg-slate-950/70 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_12px_#facc15]"></span>
+                <span class="font-royal tracking-[0.25em] text-xs sm:text-sm uppercase text-amber-200/90">Royal Desert Gala</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                <button type="button" id="launchSalvoBtn" class="px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-600 text-slate-950 shadow-[0_0_20px_rgba(245,158,11,0.45)] hover:brightness-110 transition cursor-pointer">
+                    Launch Salvo
+                </button>
+                <button type="button" id="toggleFireworksBtn" class="px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wider uppercase border border-amber-400/40 text-amber-200 hover:bg-amber-400/10 transition cursor-pointer">
+                    Fireworks: ON
+                </button>
+                <button type="button" id="toggleMusicBtn" class="px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wider uppercase border border-amber-400/40 text-amber-200 hover:bg-amber-400/10 transition cursor-pointer">
+                    Music: OFF
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <audio id="galaAudio" preload="metadata" loop></audio>
+
+    <!-- Hero & VIP Portrait Section -->
+    <main class="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-24">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+            <!-- Left Column: VIP Portrait Showcase -->
+            <div class="lg:col-span-6 flex justify-center">
+                <div class="w-full max-w-md animate-float">
+                    <div class="gold-frame">
+                        <!-- Decorative Gold Corner Brackets -->
+                        <span class="corner-ornament top-3 left-3 border-t-2 border-l-2 rounded-tl-md"></span>
+                        <span class="corner-ornament top-3 right-3 border-t-2 border-r-2 rounded-tr-md"></span>
+                        <span class="corner-ornament bottom-3 left-3 border-b-2 border-l-2 rounded-bl-md"></span>
+                        <span class="corner-ornament bottom-3 right-3 border-b-2 border-r-2 rounded-br-md"></span>
+
+                        <div class="gold-frame-inner aspect-[3/4]">
+                            <img id="vipPortrait"
+                                 src="./assets/images/vip-gala-birthday.webp"
+                                 alt="VIP Gala Guest of Honor"
+                                 class="w-full h-full object-cover object-top transition duration-700 hover:scale-105"
+                                 onerror="this.style.display='none'; document.getElementById('portraitFallback').classList.remove('hidden');" />
+
+                            <!-- Fallback Notice if Image File is Not Yet Copied -->
+                            <div id="portraitFallback" class="hidden w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-b from-slate-900 to-slate-950">
+                                <div class="w-16 h-16 rounded-full border border-amber-400/50 flex items-center justify-center mb-4 text-amber-300 font-royal text-2xl">
+                                    VIP
+                                </div>
+                                <p class="font-royal text-amber-300 text-lg mb-2">Guest of Honor Portrait</p>
+                                <p class="text-xs text-slate-400 leading-relaxed">
+                                    Place <code class="text-amber-200 bg-slate-800 px-1.5 py-0.5 rounded">vip-gala-birthday.webp</code> inside <code class="text-amber-200 bg-slate-800 px-1.5 py-0.5 rounded">assets/images/</code> to display the portrait.
+                                </p>
+                            </div>
+
+                            <!-- Subtle Bottom Vignette & Crest Pill -->
+                            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/95 via-slate-950/40 to-transparent pt-16 pb-5 px-6 flex items-center justify-between">
+                                <div>
+                                    <p class="text-[10px] uppercase tracking-[0.28em] text-amber-300/90">Guest of Honor</p>
+                                    <p class="font-royal text-base sm:text-lg text-white font-bold tracking-wide">The Golden Chapter</p>
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-[11px] font-royal tracking-widest uppercase bg-amber-500/20 border border-amber-400/50 text-amber-200">
+                                    VIP Pass
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-center text-xs text-amber-200/60 mt-4 tracking-wider">
+                        Click anywhere on the night sky to launch custom fireworks
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Column: Invitation Details & RSVP -->
+            <div class="lg:col-span-6 space-y-8">
+                <div class="space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-amber-400/30 bg-amber-500/10 text-amber-300 text-xs tracking-[0.2em] uppercase">
+                        <span>Jan 1, 2027 · Thaba Moshate Hotel</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight gold-gradient-text">
+                        A Night Under the Desert Moon
+                    </h1>
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed font-light">
+                        Join an unforgettable VIP Gala Birthday celebration beneath starlit dunes—featuring golden fireworks, royal hospitality, and a midnight toast to a new chapter.
+                    </p>
+                </div>
+
+                <!-- Gala Schedule Highlights -->
+                <div class="grid sm:grid-cols-3 gap-4">
+                    <div class="p-4 rounded-xl bg-slate-900/70 border border-amber-500/20">
+                        <p class="text-xs uppercase tracking-widest text-amber-400 font-semibold">19:30 SAST</p>
+                        <p class="font-royal text-sm text-white mt-1">Royal Arrival</p>
+                        <p class="text-xs text-slate-400 mt-1">Welcome elixir &amp; gold carpet reception</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/70 border border-amber-500/20">
+                        <p class="text-xs uppercase tracking-widest text-amber-400 font-semibold">21:00 SAST</p>
+                        <p class="font-royal text-sm text-white mt-1">Gala Banquet</p>
+                        <p class="text-xs text-slate-400 mt-1">Candlelit feast &amp; live orchestral strings</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/70 border border-amber-500/20">
+                        <p class="text-xs uppercase tracking-widest text-amber-400 font-semibold">00:00 SAST</p>
+                        <p class="font-royal text-sm text-white mt-1">Grand Salvo</p>
+                        <p class="text-xs text-slate-400 mt-1">Midnight crown toast &amp; sky fireworks</p>
+                    </div>
+                </div>
+
+                <!-- Interactive VIP RSVP Card -->
+                <form id="rsvpForm" class="p-6 sm:p-7 rounded-2xl bg-slate-900/80 border border-amber-400/30 backdrop-blur-md space-y-4 shadow-2xl">
+                    <div class="flex items-center justify-between">
+                        <h2 class="font-royal text-xl text-amber-200">Confirm VIP Attendance</h2>
+                        <span class="text-xs text-amber-400/80 tracking-widest uppercase">By Invitation Only</span>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <input type="text"
+                               id="guestName"
+                               required
+                               placeholder="Your Full Name"
+                               class="w-full px-4 py-2.5 rounded-lg bg-slate-950/90 border border-amber-500/30 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+                        <select id="guestTier"
+                                class="w-full px-4 py-2.5 rounded-lg bg-slate-950/90 border border-amber-500/30 text-sm text-amber-100 focus:outline-none focus:border-amber-400">
+                            <option value="Royal Table">Royal Table (VIP)</option>
+                            <option value="Dune Lounge">Dune Lounge Pavilion</option>
+                            <option value="Midnight Toast">Midnight Toast Guest</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="songRequest" class="block text-xs uppercase tracking-widest text-amber-300/80 mb-1.5">
+                            Gala Soundtrack &amp; DJ Request
+                        </label>
+                        <select id="songRequest"
+                                class="w-full px-4 py-2.5 rounded-lg bg-slate-950/90 border border-amber-500/30 text-sm text-amber-100 focus:outline-none focus:border-amber-400">
+                            <option value="Ukushona Kwelanga (Amapiano Mix)" data-src="./assets/audio/ukushona-kwelanga.mp3">
+                                Ukushona Kwelanga (Amapiano Mix)
+                            </option>
+                            <option value="Impilo Yami (Golden Chapter Ballad)" data-src="./assets/audio/impilo-yami.mp3">
+                                Impilo Yami (Golden Chapter Ballad)
+                            </option>
+                        </select>
+                        <p id="audioNotice" class="hidden text-[11px] text-amber-200/70 mt-1.5"></p>
+                    </div>
+                    <button type="submit"
+                            class="w-full py-3 rounded-lg font-royal font-bold tracking-[0.2em] uppercase text-xs sm:text-sm bg-gradient-to-r from-amber-500 via-yellow-300 to-amber-500 text-slate-950 hover:brightness-110 transition shadow-[0_0_25px_rgba(234,179,8,0.35)] cursor-pointer">
+                        Confirm Presence &amp; Ignite Sky
+                    </button>
+                    <p id="rsvpStatus" class="hidden text-center text-xs text-amber-300 pt-1"></p>
+                </form>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Gold & Royal White Fireworks, Audio & n8n Webhook Engine -->
+    <script>
+        const N8N_WEBHOOK_URL = 'http://localhost:5678/webhook-test/6a904fe5-c165-4557-b993-aacb8a8b9008';
+
+        // Fireworks Engine
+        const canvas = document.getElementById('fireworksCanvas');
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+        let fireworksEnabled = true;
+
+        window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        });
+
+        const palette = [
+        '#fef08a', // champagne gold
+        '#facc15', // bright gold
+        '#f59e0b', // amber gold
+        '#ffffff', // royal white
+        '#fde68a'  // warm cream gold
+        ];
+
+        class Particle {
+        constructor(x, y, color, velocity, decay, size) {
+        this.x = x;
+        this.y = y;
+        this.color = color;
+        this.vx = velocity.x;
+        this.vy = velocity.y;
+        this.alpha = 1;
+        this.decay = decay;
+        this.size = size;
+        }
+        update() {
+        this.vx *= 0.985;
+        this.vy *= 0.985;
+        this.vy += 0.045;
+        this.x += this.vx;
+        this.y += this.vy;
+        this.alpha -= this.decay;
+        }
+        draw() {
+        ctx.save();
+        ctx.globalAlpha = Math.max(this.alpha, 0);
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = this.color;
+        ctx.fill();
+        ctx.restore();
+        }
+        }
+
+        class Rocket {
+        constructor(targetX, targetY) {
+        this.x = targetX + (Math.random() - 0.5) * 120;
+        this.y = height;
+        this.targetX = targetX;
+        this.targetY = targetY;
+        const angle = Math.atan2(targetY - this.y, targetX - this.x);
+        const speed = 9 + Math.random() * 3;
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
+        this.color = palette[Math.floor(Math.random() * palette.length)];
+        this.exploded = false;
+        }
+        update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.y <= this.targetY) {
+        this.exploded = true;
+        explode(this.x, this.y, this.color);
+        }
+        }
+        draw() {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, 2.2, 0, Math.PI * 2);
+        ctx.fillStyle = '#fef08a';
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = '#facc15';
+        ctx.fill();
+        ctx.restore();
+        }
+        }
+
+        let rockets = [];
+        let particles = [];
+
+        function explode(x, y, primaryColor) {
+        const count = 65 + Math.floor(Math.random() * 35);
+        for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.15;
+        const speed = 1.5 + Math.random() * 5.2;
+        const color = Math.random() > 0.35 ? primaryColor : palette[Math.floor(Math.random() * palette.length)];
+        particles.push(new Particle(
+        x,
+        y,
+        color,
+        { x: Math.cos(angle) * speed, y: Math.sin(angle) * speed },
+        0.012 + Math.random() * 0.012,
+        1.4 + Math.random() * 1.6
+        ));
+        }
+        }
+
+        function launchSalvo(count = 5) {
+        for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+        const tx = width * (0.15 + Math.random() * 0.7);
+        const ty = height * (0.12 + Math.random() * 0.35);
+        rockets.push(new Rocket(tx, ty));
+        }, i * 240);
+        }
+        }
+
+        let lastAutoLaunch = 0;
+        function animate(timestamp) {
+        ctx.fillStyle = 'rgba(5, 6, 10, 0.22)';
+        ctx.fillRect(0, 0, width, height);
+
+        if (fireworksEnabled && timestamp - lastAutoLaunch > 1700) {
+        const tx = width * (0.15 + Math.random() * 0.7);
+        const ty = height * (0.12 + Math.random() * 0.38);
+        rockets.push(new Rocket(tx, ty));
+        lastAutoLaunch = timestamp;
+        }
+
+        rockets = rockets.filter(r => !r.exploded);
+        rockets.forEach(r => {
+        r.update();
+        r.draw();
+        });
+
+        particles = particles.filter(p => p.alpha > 0);
+        particles.forEach(p => {
+        p.update();
+        p.draw();
+        });
+
+        requestAnimationFrame(animate);
+        }
+
+        requestAnimationFrame(animate);
+        setTimeout(() => launchSalvo(4), 500);
+
+        // Local Audio Player
+        const galaAudio = document.getElementById('galaAudio');
+        const songSelect = document.getElementById('songRequest');
+        const toggleMusicBtn = document.getElementById('toggleMusicBtn');
+        const audioNotice = document.getElementById('audioNotice');
+
+        function setTrackSource(playNow = false) {
+        const selected = songSelect.options[songSelect.selectedIndex];
+        galaAudio.src = selected.dataset.src;
+        audioNotice.classList.add('hidden');
+        if (playNow) {
+        galaAudio.play().then(() => {
+        toggleMusicBtn.textContent = 'Music: ON';
+        }).catch(() => {
+        toggleMusicBtn.textContent = 'Music: OFF';
+        audioNotice.textContent = `Add ${selected.dataset.src.replace('./', '')} to play audio in the browser.`;
+        audioNotice.classList.remove('hidden');
+        });
+        }
+        }
+
+        galaAudio.addEventListener('error', () => {
+        const selected = songSelect.options[songSelect.selectedIndex];
+        toggleMusicBtn.textContent = 'Music: OFF';
+        audioNotice.textContent = `Audio file not found yet at ${selected.dataset.src} — save your track there to play it.`;
+        audioNotice.classList.remove('hidden');
+        });
+
+        setTrackSource(false);
+
+        songSelect.addEventListener('change', () => {
+        setTrackSource(!galaAudio.paused);
+        });
+
+        toggleMusicBtn.addEventListener('click', () => {
+        if (galaAudio.paused) {
+        setTrackSource(true);
+        } else {
+        galaAudio.pause();
+        toggleMusicBtn.textContent = 'Music: OFF';
+        }
+        });
+
+        // Interactive Controls
+        document.getElementById('launchSalvoBtn').addEventListener('click', () => launchSalvo(6));
+
+        const toggleBtn = document.getElementById('toggleFireworksBtn');
+        toggleBtn.addEventListener('click', () => {
+        fireworksEnabled = !fireworksEnabled;
+        toggleBtn.textContent = `Fireworks: ${fireworksEnabled ? 'ON' : 'OFF'}`;
+        });
+
+        window.addEventListener('click', (e) => {
+        if (e.target.closest('button, input, select, form')) return;
+        rockets.push(new Rocket(e.clientX, e.clientY));
+        });
+
+        // RSVP Submission to n8n GET Webhook
+        document.getElementById('rsvpForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const guestName = document.getElementById('guestName').value.trim();
+        const guestTier = document.getElementById('guestTier').value;
+        const songRequest = songSelect.value;
+        const status = document.getElementById('rsvpStatus');
+
+        status.textContent = `Sending RSVP for ${guestName} (${guestTier})...`;
+        status.classList.remove('hidden');
+
+        try {
+        const params = new URLSearchParams({ guestName, guestTier, songRequest });
+        const response = await fetch(`${N8N_WEBHOOK_URL}?${params.toString()}`, {
+        method: 'GET'
+        });
+
+        if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+        }
+
+        status.textContent = `Confirmed for ${guestName} — ${guestTier} ("${songRequest}"). Your royal pass is reserved.`;
+        launchSalvo(7);
+        setTrackSource(true);
+        e.target.reset();
+        setTrackSource(false);
+        } catch (err) {
+        status.textContent = `Could not reach n8n webhook (${err.message}). Click "Execute workflow" in n8n or start the local server.`;
+        }
+        });
+    </script>
+</body>
+</html>
