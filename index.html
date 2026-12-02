@@ -5,9 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>VIP Gala Birthday Celebration — Leonard at 40: The Golden Chapter</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
             --gold-light: #fef08a;
@@ -16,14 +17,21 @@
         }
 
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: #05060a;
             color: #f8fafc;
             overflow-x: hidden;
         }
 
         h1, h2, h3, .font-royal {
-            font-family: 'Cinzel', serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        /* Editorial Serif Display Font matching the VIP Celebration Soundtrack Card & LEONARD AT 40 */
+        .font-editorial {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            letter-spacing: 0.04em;
         }
 
         .gold-gradient-text {
@@ -69,6 +77,111 @@
         .animate-float {
             animation: floatSlow 5s ease-in-out infinite;
         }
+
+        /* Custom Gold Range Sliders for the VIP Soundtrack Player */
+        input[type="range"].gold-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 4px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.14);
+            outline: none;
+        }
+
+            input[type="range"].gold-slider::-webkit-slider-thumb {
+                -webkit-appearance: none;
+                appearance: none;
+                width: 12px;
+                height: 12px;
+                border-radius: 9999px;
+                background: #eab308;
+                box-shadow: 0 0 10px rgba(234, 179, 8, 0.85);
+                cursor: pointer;
+                border: 1.5px solid #fef08a;
+            }
+
+            input[type="range"].gold-slider::-moz-range-thumb {
+                width: 12px;
+                height: 12px;
+                border-radius: 9999px;
+                background: #eab308;
+                box-shadow: 0 0 10px rgba(234, 179, 8, 0.85);
+                cursor: pointer;
+                border: 1.5px solid #fef08a;
+            }
+
+        @keyframes eqPulse {
+            0%, 100% {
+                transform: scaleY(0.45);
+            }
+
+            50% {
+                transform: scaleY(1);
+            }
+        }
+
+        .eq-bar {
+            transform-origin: bottom;
+        }
+
+        .eq-active .eq-bar-1 {
+            animation: eqPulse 0.7s ease-in-out infinite;
+        }
+
+        .eq-active .eq-bar-2 {
+            animation: eqPulse 0.55s ease-in-out infinite 0.15s;
+        }
+
+        .eq-active .eq-bar-3 {
+            animation: eqPulse 0.8s ease-in-out infinite 0.25s;
+        }
+
+        .eq-active .eq-bar-4 {
+            animation: eqPulse 0.6s ease-in-out infinite 0.1s;
+        }
+
+        /* =====================================================================
+           GOLDEN STYLING: CONFIRM YOUR PRESENCE (BOTTOM GRID ALONGSIDE
+           ALL-ACCESS ROYAL CREDENTIAL & CONFIRMED GUEST ROLL ABOVE FOOTER)
+           ===================================================================== */
+
+        .confirm-presence-card {
+            background: linear-gradient(155deg, rgba(31, 23, 8, 0.96) 0%, rgba(11, 11, 15, 0.98) 58%, rgba(35, 26, 9, 0.95) 100%);
+            border: 1px solid rgba(250, 204, 21, 0.48);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78), 0 0 36px rgba(234, 179, 8, 0.14), inset 0 1px 0 rgba(254, 240, 138, 0.25);
+        }
+
+        .confirm-presence-pass {
+            background: linear-gradient(145deg, rgba(33, 24, 8, 0.97), rgba(12, 12, 16, 0.99), rgba(36, 27, 9, 0.96));
+            border: 1.5px solid rgba(253, 224, 71, 0.62);
+            box-shadow: 0 18px 48px rgba(212, 175, 55, 0.22), inset 0 1px 0 rgba(254, 240, 138, 0.28);
+        }
+
+        /* Golden Gala Card & Itinerary Styling */
+        .gala-gold-card {
+            background: linear-gradient(155deg, rgba(24, 19, 8, 0.96) 0%, rgba(11, 11, 14, 0.98) 65%, rgba(28, 21, 7, 0.94) 100%);
+            border: 1px solid rgba(250, 204, 21, 0.34);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(254, 240, 138, 0.22);
+        }
+
+        .gala-gold-subcard {
+            background: linear-gradient(160deg, rgba(29, 22, 9, 0.9) 0%, rgba(9, 10, 14, 0.96) 100%);
+            border: 1px solid rgba(250, 204, 21, 0.26);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(254, 240, 138, 0.14);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+            .gala-gold-subcard:hover {
+                transform: translateY(-2px);
+                border-color: rgba(253, 224, 71, 0.55);
+                box-shadow: 0 14px 34px rgba(234, 179, 8, 0.14), inset 0 1px 0 rgba(254, 240, 138, 0.28);
+            }
+
+        .gala-step-badge {
+            background: linear-gradient(135deg, rgba(250, 204, 21, 0.22), rgba(180, 83, 9, 0.22));
+            border: 1px solid rgba(253, 224, 71, 0.45);
+            color: #fef08a;
+        }
     </style>
 </head>
 <body class="min-h-screen relative selection:bg-amber-400 selection:text-slate-950">
@@ -84,30 +197,40 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
             <div class="flex items-center gap-3">
                 <span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_12px_#facc15]"></span>
-                <span class="font-royal tracking-[0.25em] text-xs sm:text-sm uppercase text-amber-200/90">Royal Desert Gala</span>
+                <span class="font-medium tracking-[0.18em] text-xs sm:text-sm uppercase text-amber-200/90">Leonard Phokane Royal Birthday VIP Gala</span>
             </div>
             <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                <a href="#soundtrackSection" class="px-3 py-1.5 rounded-full text-xs font-medium tracking-wider uppercase border border-amber-400/25 text-amber-200/85 hover:bg-amber-400/10 transition">
+                    Soundtrack
+                </a>
+                <a href="#itinerarySection" class="px-3 py-1.5 rounded-full text-xs font-medium tracking-wider uppercase border border-amber-400/25 text-amber-200/85 hover:bg-amber-400/10 transition">
+                    Itinerary
+                </a>
+                <a href="#guestPassSection" class="px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wider uppercase border border-amber-400/30 text-amber-200/90 hover:bg-amber-400/10 transition">
+                    VIP Pass &amp; Concierge
+                </a>
                 <button type="button" id="launchSalvoBtn" class="px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-600 text-slate-950 shadow-[0_0_20px_rgba(245,158,11,0.45)] hover:brightness-110 transition cursor-pointer">
                     Launch Salvo
                 </button>
-                <button type="button" id="toggleFireworksBtn" class="px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wider uppercase border border-amber-400/40 text-amber-200 hover:bg-amber-400/10 transition cursor-pointer">
+                <button type="button" id="toggleFireworksBtn" aria-pressed="true" class="px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wider uppercase border border-amber-400/40 text-amber-200 bg-amber-400/10 hover:bg-amber-400/20 transition cursor-pointer">
                     Fireworks: ON
                 </button>
-                <button type="button" id="toggleMusicBtn" class="px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wider uppercase border border-amber-400/40 text-amber-200 hover:bg-amber-400/10 transition cursor-pointer">
+                <button type="button" id="toggleMusicBtn" aria-pressed="false" class="px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wider uppercase border border-amber-400/40 text-amber-200 hover:bg-amber-400/10 transition cursor-pointer">
                     Music: OFF
                 </button>
             </div>
         </div>
     </header>
 
-    <audio id="galaAudio" preload="metadata" loop></audio>
+    <audio id="galaAudio" preload="auto" loop></audio>
+    <input type="file" id="localMp3Input" accept="audio/*" class="hidden" />
 
     <!-- Hero & VIP Portrait Section -->
-    <main class="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-24">
+    <main class="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-20 space-y-16">
         <div class="grid lg:grid-cols-12 gap-12 items-center">
 
-            <!-- Left Column: VIP Portrait Showcase -->
-            <div class="lg:col-span-6 flex justify-center">
+            <!-- Left Column: VIP Portrait Showcase + LEONARD AT 40 Block -->
+            <div class="lg:col-span-6 flex flex-col items-center">
                 <div class="w-full max-w-md animate-float">
                     <div class="gold-frame">
                         <!-- Decorative Gold Corner Brackets -->
@@ -125,10 +248,10 @@
 
                             <!-- Fallback Notice if Image File is Not Yet Copied -->
                             <div id="portraitFallback" class="hidden w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-b from-slate-900 to-slate-950">
-                                <div class="w-16 h-16 rounded-full border border-amber-400/50 flex items-center justify-center mb-4 text-amber-300 font-royal text-2xl">
-                                    VIP
+                                <div class="w-16 h-16 rounded-full border border-amber-400/50 flex items-center justify-center mb-4 text-amber-300 font-semibold text-2xl">
+                                    40
                                 </div>
-                                <p class="font-royal text-amber-300 text-lg mb-2">Guest of Honor Portrait</p>
+                                <p class="font-semibold text-amber-300 text-lg mb-2">Guest of Honor Portrait</p>
                                 <p class="text-xs text-slate-400 leading-relaxed">
                                     Place <code class="text-amber-200 bg-slate-800 px-1.5 py-0.5 rounded">vip-gala-birthday.webp</code> inside <code class="text-amber-200 bg-slate-800 px-1.5 py-0.5 rounded">assets/images/</code> to display the portrait.
                                 </p>
@@ -137,104 +260,589 @@
                             <!-- Subtle Bottom Vignette & Crest Pill -->
                             <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/95 via-slate-950/40 to-transparent pt-16 pb-5 px-6 flex items-center justify-between">
                                 <div>
-                                    <p class="text-[10px] uppercase tracking-[0.28em] text-amber-300/90">Guest of Honor</p>
-                                    <p class="font-royal text-base sm:text-lg text-white font-bold tracking-wide">The Golden Chapter</p>
+                                    <p class="text-[10px] uppercase tracking-[0.22em] text-amber-300/90">Guest of Honor</p>
+                                    <p class="font-semibold text-base sm:text-lg text-white tracking-tight">The Golden Chapter</p>
                                 </div>
-                                <span class="px-3 py-1 rounded-full text-[11px] font-royal tracking-widest uppercase bg-amber-500/20 border border-amber-400/50 text-amber-200">
+                                <span id="heroPassBadge" class="px-3 py-1 rounded-full text-[11px] font-semibold tracking-wider uppercase bg-amber-500/20 border border-amber-400/50 text-amber-200">
                                     VIP Pass
                                 </span>
                             </div>
                         </div>
                     </div>
-                    <p class="text-center text-xs text-amber-200/60 mt-4 tracking-wider">
-                        Click anywhere on the night sky to launch custom fireworks
-                    </p>
                 </div>
+
+                <!-- LEONARD AT 40 Royal Milestone Snippet (Directly below vip-gala-birthday.webp and above "Click anywhere...") -->
+                <div class="mt-8 w-full max-w-xl text-center flex flex-col items-center">
+                    <h2 class="font-editorial text-4xl sm:text-5xl md:text-6xl font-bold tracking-[0.06em] uppercase gold-gradient-text drop-shadow-[0_4px_24px_rgba(212,175,55,0.35)] leading-tight">
+                        LEONARD AT 40
+                    </h2>
+                    <p class="mt-2 font-editorial text-xs sm:text-sm md:text-base tracking-[0.24em] uppercase text-amber-200/90 font-semibold">
+                        THE ROYAL MILESTONE &bull; VIP CELEBRATION
+                    </p>
+                    <p class="mt-3 max-w-lg text-xs sm:text-sm text-amber-100/75 font-normal leading-relaxed px-2">
+                        Forty years of legacy, triumph, and brotherhood under the desert stars. Join us for an unforgettable black-and-gold gala honoring King Leonard.
+                    </p>
+
+                    <div class="mt-6 flex flex-wrap items-center justify-center gap-3.5">
+                        <button type="button"
+                                onclick="launchSalvo(6)"
+                                class="px-5 py-3 rounded-full bg-gradient-to-r from-amber-600 via-amber-400 to-amber-600 text-slate-950 font-bold text-xs tracking-widest uppercase shadow-lg shadow-amber-500/30 hover:brightness-110 active:scale-95 transition flex items-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-fire-flame-curved"></i>
+                            Launch Royal Fireworx
+                        </button>
+                        <button type="button"
+                                onclick="togglePlayTrack(0)"
+                                class="px-5 py-3 rounded-full bg-slate-900/80 border border-amber-400/50 text-amber-200 font-semibold text-xs tracking-widest uppercase hover:bg-amber-400/15 active:scale-95 transition flex items-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-play text-amber-400"></i>
+                            Play VIP Anthem
+                        </button>
+                    </div>
+                </div>
+
+                <p class="text-center text-xs text-amber-200/60 mt-5 tracking-wide">
+                    <i class="fa-solid fa-hand-pointer mr-1"></i> Click anywhere on the night sky to launch custom fireworks
+                </p>
             </div>
 
-            <!-- Right Column: Invitation Details & RSVP -->
+            <!-- Right Column: Invitation Details & Gala Highlights -->
             <div class="lg:col-span-6 space-y-8">
                 <div class="space-y-4">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-amber-400/30 bg-amber-500/10 text-amber-300 text-xs tracking-[0.2em] uppercase">
-                        <span>Jan 1, 2027 · Thaba Moshate Hotel</span>
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-amber-400/30 bg-amber-500/10 text-amber-300 text-xs tracking-[0.14em] uppercase font-medium">
+                        <span>Jan 1, 2027 · Thaba Moshate Hotel Casino and Convention Resort · Fetakgomo Tubatse 🎉👑✨</span>
                     </div>
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight gold-gradient-text">
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight gold-gradient-text">
                         A Night Under the Desert Moon
                     </h1>
-                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed font-light">
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed font-normal">
                         Join an unforgettable VIP Gala Birthday celebration beneath starlit dunes—featuring golden fireworks, royal hospitality, and a midnight toast to a new chapter.
                     </p>
+
+                    <!-- Live Countdown to Jan 1, 2027 19:30 SAST -->
+                    <div id="galaCountdown" class="grid grid-cols-4 gap-2.5 sm:gap-3 pt-1" aria-label="Countdown to Jan 1, 2027 19:30 SAST">
+                        <div class="p-3 sm:p-3.5 rounded-2xl border border-amber-300/50 text-center transition hover:border-amber-300" style="background: linear-gradient(155deg, rgba(36, 26, 8, 0.95), rgba(12, 11, 14, 0.98)); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(254, 240, 138, 0.24);">
+                            <span id="cdDays" class="block text-2xl sm:text-3xl gold-gradient-text font-extrabold tabular-nums">00</span>
+                            <span class="text-[10px] uppercase tracking-[0.2em] text-amber-200/85 font-semibold mt-0.5 block">Days</span>
+                        </div>
+                        <div class="p-3 sm:p-3.5 rounded-2xl border border-amber-300/50 text-center transition hover:border-amber-300" style="background: linear-gradient(155deg, rgba(36, 26, 8, 0.95), rgba(12, 11, 14, 0.98)); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(254, 240, 138, 0.24);">
+                            <span id="cdHours" class="block text-2xl sm:text-3xl gold-gradient-text font-extrabold tabular-nums">00</span>
+                            <span class="text-[10px] uppercase tracking-[0.2em] text-amber-200/85 font-semibold mt-0.5 block">Hours</span>
+                        </div>
+                        <div class="p-3 sm:p-3.5 rounded-2xl border border-amber-300/50 text-center transition hover:border-amber-300" style="background: linear-gradient(155deg, rgba(36, 26, 8, 0.95), rgba(12, 11, 14, 0.98)); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(254, 240, 138, 0.24);">
+                            <span id="cdMins" class="block text-2xl sm:text-3xl gold-gradient-text font-extrabold tabular-nums">00</span>
+                            <span class="text-[10px] uppercase tracking-[0.2em] text-amber-200/85 font-semibold mt-0.5 block">Mins</span>
+                        </div>
+                        <div class="p-3 sm:p-3.5 rounded-2xl border border-amber-300/50 text-center transition hover:border-amber-300" style="background: linear-gradient(155deg, rgba(36, 26, 8, 0.95), rgba(12, 11, 14, 0.98)); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(254, 240, 138, 0.24);">
+                            <span id="cdSecs" class="block text-2xl sm:text-3xl gold-gradient-text font-extrabold tabular-nums">00</span>
+                            <span class="text-[10px] uppercase tracking-[0.2em] text-amber-200/85 font-semibold mt-0.5 block">Secs</span>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Gala Schedule Highlights -->
                 <div class="grid sm:grid-cols-3 gap-4">
-                    <div class="p-4 rounded-xl bg-slate-900/70 border border-amber-500/20">
-                        <p class="text-xs uppercase tracking-widest text-amber-400 font-semibold">19:30 SAST</p>
-                        <p class="font-royal text-sm text-white mt-1">Royal Arrival</p>
-                        <p class="text-xs text-slate-400 mt-1">Welcome elixir &amp; gold carpet reception</p>
+                    <div class="p-4 rounded-2xl border border-amber-300/40 hover:border-amber-300 transition" style="background: linear-gradient(155deg, rgba(31, 23, 7, 0.94), rgba(10, 10, 14, 0.97)); box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(254, 240, 138, 0.2);">
+                        <p class="text-xs uppercase tracking-widest text-amber-300 font-bold">19:30 SAST</p>
+                        <p class="font-semibold text-sm text-amber-50 mt-1">Royal Arrival</p>
+                        <p class="text-xs text-amber-100/75 mt-1">Welcome elixir &amp; gold carpet reception</p>
                     </div>
-                    <div class="p-4 rounded-xl bg-slate-900/70 border border-amber-500/20">
-                        <p class="text-xs uppercase tracking-widest text-amber-400 font-semibold">21:00 SAST</p>
-                        <p class="font-royal text-sm text-white mt-1">Gala Banquet</p>
-                        <p class="text-xs text-slate-400 mt-1">Candlelit feast &amp; live orchestral strings</p>
+                    <div class="p-4 rounded-2xl border border-amber-300/40 hover:border-amber-300 transition" style="background: linear-gradient(155deg, rgba(31, 23, 7, 0.94), rgba(10, 10, 14, 0.97)); box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(254, 240, 138, 0.2);">
+                        <p class="text-xs uppercase tracking-widest text-amber-300 font-bold">21:00 SAST</p>
+                        <p class="font-semibold text-sm text-amber-50 mt-1">Gala Banquet</p>
+                        <p class="text-xs text-amber-100/75 mt-1">Candlelit feast &amp; live orchestral strings</p>
                     </div>
-                    <div class="p-4 rounded-xl bg-slate-900/70 border border-amber-500/20">
-                        <p class="text-xs uppercase tracking-widest text-amber-400 font-semibold">00:00 SAST</p>
-                        <p class="font-royal text-sm text-white mt-1">Grand Salvo</p>
-                        <p class="text-xs text-slate-400 mt-1">Midnight crown toast &amp; sky fireworks</p>
+                    <div class="p-4 rounded-2xl border border-amber-300/40 hover:border-amber-300 transition" style="background: linear-gradient(155deg, rgba(31, 23, 7, 0.94), rgba(10, 10, 14, 0.97)); box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(254, 240, 138, 0.2);">
+                        <p class="text-xs uppercase tracking-widest text-amber-300 font-bold">00:00 SAST</p>
+                        <p class="font-semibold text-sm text-amber-50 mt-1">Grand Salvo</p>
+                        <p class="text-xs text-amber-100/75 mt-1">Midnight crown toast &amp; sky fireworks</p>
                     </div>
                 </div>
-
-                <!-- Interactive VIP RSVP Card -->
-                <form id="rsvpForm" class="p-6 sm:p-7 rounded-2xl bg-slate-900/80 border border-amber-400/30 backdrop-blur-md space-y-4 shadow-2xl">
-                    <div class="flex items-center justify-between">
-                        <h2 class="font-royal text-xl text-amber-200">Confirm VIP Attendance</h2>
-                        <span class="text-xs text-amber-400/80 tracking-widest uppercase">By Invitation Only</span>
-                    </div>
-                    <div class="grid sm:grid-cols-2 gap-4">
-                        <input type="text"
-                               id="guestName"
-                               required
-                               placeholder="Your Full Name"
-                               class="w-full px-4 py-2.5 rounded-lg bg-slate-950/90 border border-amber-500/30 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
-                        <select id="guestTier"
-                                class="w-full px-4 py-2.5 rounded-lg bg-slate-950/90 border border-amber-500/30 text-sm text-amber-100 focus:outline-none focus:border-amber-400">
-                            <option value="Royal Table">Royal Table (VIP)</option>
-                            <option value="Dune Lounge">Dune Lounge Pavilion</option>
-                            <option value="Midnight Toast">Midnight Toast Guest</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label for="songRequest" class="block text-xs uppercase tracking-widest text-amber-300/80 mb-1.5">
-                            Gala Soundtrack &amp; DJ Request
-                        </label>
-                        <select id="songRequest"
-                                class="w-full px-4 py-2.5 rounded-lg bg-slate-950/90 border border-amber-500/30 text-sm text-amber-100 focus:outline-none focus:border-amber-400">
-                            <option value="Ukushona Kwelanga (Amapiano Mix)" data-src="./assets/audio/ukushona-kwelanga.mp3">
-                                Ukushona Kwelanga (Amapiano Mix)
-                            </option>
-                            <option value="Impilo Yami (Golden Chapter Ballad)" data-src="./assets/audio/impilo-yami.mp3">
-                                Impilo Yami (Golden Chapter Ballad)
-                            </option>
-                        </select>
-                        <p id="audioNotice" class="hidden text-[11px] text-amber-200/70 mt-1.5"></p>
-                    </div>
-                    <button type="submit"
-                            class="w-full py-3 rounded-lg font-royal font-bold tracking-[0.2em] uppercase text-xs sm:text-sm bg-gradient-to-r from-amber-500 via-yellow-300 to-amber-500 text-slate-950 hover:brightness-110 transition shadow-[0_0_25px_rgba(234,179,8,0.35)] cursor-pointer">
-                        Confirm Presence &amp; Ignite Sky
-                    </button>
-                    <p id="rsvpStatus" class="hidden text-center text-xs text-amber-300 pt-1"></p>
-                </form>
             </div>
 
         </div>
+
+        <!-- ========================================================= -->
+        <!-- 2. VIP CELEBRATION SOUNDTRACK CARDS & ROYAL SUITE         -->
+        <!-- ========================================================= -->
+        <section id="soundtrackSection" class="space-y-8 pt-2">
+            <div id="soundtrack" class="rounded-3xl p-6 sm:p-8 border border-gold/45 shadow-2xl space-y-6" style="background: rgba(18, 18, 22, 0.78); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(243, 229, 171, 0.22);">
+                <!-- Card Top Header -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-gold/25">
+                    <div>
+                        <div class="flex items-center gap-2 text-amber-300 text-xs font-bold tracking-[0.2em] uppercase">
+                            <i class="fa-solid fa-compact-disc fa-spin text-amber-400" style="animation-duration: 6s;"></i>
+                            <span>Official Royal Playlist</span>
+                        </div>
+                        <h2 class="font-editorial text-2xl sm:text-3xl font-bold uppercase tracking-[0.05em] gold-gradient-text mt-1">VIP Celebration Soundtrack</h2>
+                    </div>
+
+                    <!-- Equalizer & Local MP3 Upload Trigger -->
+                    <div class="flex items-center gap-3.5">
+                        <div id="soundtrackEqBox" class="h-9 px-3 rounded-xl bg-black/75 border border-amber-400/35 flex items-end justify-center gap-1 pb-2" aria-hidden="true">
+                            <span class="eq-bar eq-bar-1 w-1 h-3.5 bg-gradient-to-t from-amber-600 via-amber-300 to-yellow-100 rounded-full"></span>
+                            <span class="eq-bar eq-bar-2 w-1 h-2.5 bg-gradient-to-t from-amber-600 via-amber-400 to-yellow-100 rounded-full"></span>
+                            <span class="eq-bar eq-bar-3 w-1 h-4 bg-gradient-to-t from-amber-600 via-amber-200 to-yellow-100 rounded-full"></span>
+                            <span class="eq-bar eq-bar-4 w-1 h-2 bg-gradient-to-t from-amber-600 via-amber-400 to-yellow-100 rounded-full"></span>
+                        </div>
+
+                        <button type="button" id="linkLocalMp3Btn" class="h-9 px-4 rounded-xl bg-black/75 border border-amber-400/40 hover:border-amber-300 text-xs font-medium text-amber-100 hover:text-amber-300 transition flex items-center gap-2 cursor-pointer" title="Load your local MP3 file into the active track">
+                            <i class="fa-solid fa-folder-open text-amber-400"></i>
+                            <span id="linkLocalMp3Label">Link Local MP3</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Active Now Playing Console -->
+                <div class="rounded-2xl p-5 sm:p-6 border border-amber-400/30 space-y-5" style="background: rgba(9, 9, 11, 0.78); box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.14);">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-center gap-4 min-w-0">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-700 via-amber-400 to-yellow-200 p-0.5 shrink-0 shadow-lg shadow-amber-500/25">
+                                <div class="w-full h-full bg-[#121216] rounded-[14px] flex items-center justify-center text-amber-300 text-xl">
+                                    <i class="fa-solid fa-music"></i>
+                                </div>
+                            </div>
+                            <div class="space-y-1 min-w-0">
+                                <span id="playerTrackPill" class="inline-block text-[10px] font-bold tracking-widest uppercase px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/35">
+                                    TRACK 01 &bull; AFRO-SOUL / AMAPIANO ANTHEM
+                                </span>
+                                <h3 id="playerTrackTitle" class="font-editorial text-xl sm:text-2xl font-bold uppercase tracking-wide gold-gradient-text truncate">
+                                    IMPILO YAMI (UTHANDO)
+                                </h3>
+                                <p id="playerTrackSubtitle" class="text-xs text-amber-100/70">
+                                    Royal VIP Edition &bull; Ready to Play
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Transport Controls -->
+                        <div class="flex items-center justify-center sm:justify-end gap-3 ml-auto">
+                            <button type="button" id="prevTrackBtn" class="w-10 h-10 rounded-full bg-black/75 border border-amber-400/35 text-amber-200 hover:text-amber-300 hover:border-amber-300 flex items-center justify-center transition active:scale-95 cursor-pointer" aria-label="Previous Track">
+                                <i class="fa-solid fa-backward-step"></i>
+                            </button>
+                            <button type="button" id="deckPlayPauseBtn" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-tr from-amber-600 via-yellow-400 to-amber-200 text-slate-950 text-lg flex items-center justify-center shadow-[0_0_24px_rgba(234,179,8,0.45)] hover:brightness-110 transition active:scale-95 cursor-pointer" aria-label="Play or Pause Track">
+                                <i id="deckPlayIcon" class="fa-solid fa-play ml-0.5"></i>
+                                <i id="deckPauseIcon" class="fa-solid fa-pause hidden"></i>
+                            </button>
+                            <button type="button" id="nextTrackBtn" class="w-10 h-10 rounded-full bg-black/75 border border-amber-400/35 text-amber-200 hover:text-amber-300 hover:border-amber-300 flex items-center justify-center transition active:scale-95 cursor-pointer" aria-label="Next Track">
+                                <i class="fa-solid fa-forward-step"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Progress Scrubber & Volume -->
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center pt-1">
+                        <div class="sm:col-span-9 flex items-center gap-3">
+                            <span id="trackCurrentTime" class="text-xs font-mono text-amber-200/80 w-10 text-right tabular-nums">0:00</span>
+                            <input type="range" id="trackSeekSlider" class="gold-slider w-full" min="0" max="100" value="0" aria-label="Track progress">
+                            <span id="trackDurationTime" class="text-xs font-mono text-amber-200/80 w-10 tabular-nums">4:05</span>
+                        </div>
+                        <div class="sm:col-span-3 flex items-center gap-2 justify-end">
+                            <button type="button" id="muteToggleBtn" class="text-amber-300 hover:text-amber-200 text-xs w-6 text-center cursor-pointer" aria-label="Toggle Mute">
+                                <i class="fa-solid fa-volume-high"></i>
+                            </button>
+                            <input type="range" id="trackVolumeSlider" class="gold-slider w-24" min="0" max="1" step="0.01" value="0.85" aria-label="Volume">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Two Exclusive Soundtrack Selector Cards (01 & 02) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div role="button"
+                         tabindex="0"
+                         data-track-index="0"
+                         class="soundtrack-card cursor-pointer rounded-2xl p-4 sm:p-5 bg-gradient-to-br from-[#1b1508]/95 via-[#111115]/95 to-[#181207]/95 border border-amber-300/60 hover:border-amber-300 transition flex items-center justify-between gap-4 group shadow-lg">
+                        <div class="flex items-center gap-3.5 min-w-0">
+                            <span class="track-num-box w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-300/50 text-amber-200 font-serif font-bold text-sm flex items-center justify-center shrink-0 group-hover:bg-amber-400 group-hover:text-slate-950 transition">
+                                01
+                            </span>
+                            <div class="min-w-0">
+                                <h4 class="font-editorial text-base sm:text-lg font-bold uppercase tracking-wide text-amber-50 group-hover:text-amber-300 transition truncate">
+                                    IMPILO YAMI (UTHANDO)
+                                </h4>
+                                <p class="text-xs text-amber-100/70">Afro-Soul / Amapiano Anthem &bull; Soulful Log-Drum Groove</p>
+                            </div>
+                        </div>
+                        <span class="track-status-pill shrink-0 text-[10px] font-bold uppercase tracking-wider text-amber-200 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/50">
+                            SELECTED
+                        </span>
+                    </div>
+
+                    <div role="button"
+                         tabindex="0"
+                         data-track-index="1"
+                         class="soundtrack-card cursor-pointer rounded-2xl p-4 sm:p-5 bg-gradient-to-br from-[#171207]/90 via-[#0d0e12]/95 to-[#161106]/90 border border-amber-400/25 hover:border-amber-300/60 transition flex items-center justify-between gap-4 group shadow-lg">
+                        <div class="flex items-center gap-3.5 min-w-0">
+                            <span class="track-num-box w-10 h-10 rounded-xl bg-black/70 border border-amber-400/30 text-amber-300 font-serif font-bold text-sm flex items-center justify-center shrink-0 group-hover:bg-amber-400 group-hover:text-slate-950 transition">
+                                02
+                            </span>
+                            <div class="min-w-0">
+                                <h4 class="font-editorial text-base sm:text-lg font-bold uppercase tracking-wide text-amber-50 group-hover:text-amber-300 transition truncate">
+                                    UKUSHONA KWELANGA
+                                </h4>
+                                <p class="text-xs text-amber-100/70">Afro-House / Amapiano Groove &bull; Sunset Desert Rhythm</p>
+                            </div>
+                        </div>
+                        <span class="track-status-pill shrink-0 text-[10px] font-bold uppercase tracking-wider text-amber-200/80 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30">
+                            PLAY
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- 3. ROYAL ITINERARY (SATURDAY • THE ROYAL GALA)          -->
+            <!-- ========================================================= -->
+            <div id="itinerarySection" class="rounded-3xl p-6 sm:p-8 border border-gold/40 space-y-8" style="background: rgba(18, 18, 22, 0.76); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(243, 229, 171, 0.18);">
+                <div class="text-center">
+                    <span class="text-xs font-bold tracking-[0.28em] uppercase text-amber-300">Saturday &bull; The Royal Gala</span>
+                    <h2 class="font-editorial text-3xl sm:text-4xl font-bold uppercase gold-gradient-text mt-2">Evening Itinerary</h2>
+                    <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-amber-400 to-transparent mx-auto mt-4"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Schedule Item 1 -->
+                    <div class="rounded-2xl p-6 relative overflow-hidden border border-amber-400/30 hover:border-amber-300/70 transition transform hover:-translate-y-1" style="background: linear-gradient(155deg, rgba(28, 21, 7, 0.92), rgba(11, 11, 14, 0.96)); box-shadow: 0 16px 36px rgba(0,0,0,0.55), inset 0 1px 0 rgba(254, 240, 138, 0.16);">
+                        <div class="text-amber-300/20 font-editorial text-5xl font-black absolute -right-2 -top-2">01</div>
+                        <div class="w-11 h-11 rounded-xl bg-amber-400/15 border border-amber-300/45 flex items-center justify-center text-amber-300 mb-4">
+                            <i class="fa-solid fa-champagne-glasses"></i>
+                        </div>
+                        <span class="text-xs font-mono text-amber-300 font-semibold">19:30 &bull; SAST ARRIVAL</span>
+                        <h3 class="font-editorial text-lg font-bold text-amber-50 mt-1">Red Carpet Arrival</h3>
+                        <p class="text-xs text-amber-100/75 mt-2 leading-relaxed">
+                            Welcome gold-leaf champagne reception, royal portrait photography, and ambient sunset Amapiano grooves.
+                        </p>
+                    </div>
+
+                    <!-- Schedule Item 2 -->
+                    <div class="rounded-2xl p-6 relative overflow-hidden border border-amber-400/30 hover:border-amber-300/70 transition transform hover:-translate-y-1" style="background: linear-gradient(155deg, rgba(28, 21, 7, 0.92), rgba(11, 11, 14, 0.96)); box-shadow: 0 16px 36px rgba(0,0,0,0.55), inset 0 1px 0 rgba(254, 240, 138, 0.16);">
+                        <div class="text-amber-300/20 font-editorial text-5xl font-black absolute -right-2 -top-2">02</div>
+                        <div class="w-11 h-11 rounded-xl bg-amber-400/15 border border-amber-300/45 flex items-center justify-center text-amber-300 mb-4">
+                            <i class="fa-solid fa-crown"></i>
+                        </div>
+                        <span class="text-xs font-mono text-amber-300 font-semibold">20:30 &bull; CORONATION</span>
+                        <h3 class="font-editorial text-lg font-bold text-amber-50 mt-1">The Royal Toast</h3>
+                        <p class="text-xs text-amber-100/75 mt-2 leading-relaxed">
+                            Tributes to 40 years of King Leonard's journey, followed by the ceremonial 40th milestone toast.
+                        </p>
+                    </div>
+
+                    <!-- Schedule Item 3 -->
+                    <div class="rounded-2xl p-6 relative overflow-hidden border border-amber-400/30 hover:border-amber-300/70 transition transform hover:-translate-y-1" style="background: linear-gradient(155deg, rgba(28, 21, 7, 0.92), rgba(11, 11, 14, 0.96)); box-shadow: 0 16px 36px rgba(0,0,0,0.55), inset 0 1px 0 rgba(254, 240, 138, 0.16);">
+                        <div class="text-amber-300/20 font-editorial text-5xl font-black absolute -right-2 -top-2">03</div>
+                        <div class="w-11 h-11 rounded-xl bg-amber-400/15 border border-amber-300/45 flex items-center justify-center text-amber-300 mb-4">
+                            <i class="fa-solid fa-utensils"></i>
+                        </div>
+                        <span class="text-xs font-mono text-amber-300 font-semibold">21:00 &bull; BANQUET &amp; DJ</span>
+                        <h3 class="font-editorial text-lg font-bold text-amber-50 mt-1">Dinner &amp; Live DJ Set</h3>
+                        <p class="text-xs text-amber-100/75 mt-2 leading-relaxed">
+                            Three-course gourmet royal feast transitioning into an exclusive Afro-House &amp; Amapiano dance floor experience.
+                        </p>
+                    </div>
+
+                    <!-- Schedule Item 4 -->
+                    <div class="rounded-2xl p-6 relative overflow-hidden border border-amber-400/30 hover:border-amber-300/70 transition transform hover:-translate-y-1" style="background: linear-gradient(155deg, rgba(28, 21, 7, 0.92), rgba(11, 11, 14, 0.96)); box-shadow: 0 16px 36px rgba(0,0,0,0.55), inset 0 1px 0 rgba(254, 240, 138, 0.16);">
+                        <div class="text-amber-300/20 font-editorial text-5xl font-black absolute -right-2 -top-2">04</div>
+                        <div class="w-11 h-11 rounded-xl bg-amber-400/15 border border-amber-300/45 flex items-center justify-center text-amber-300 mb-4">
+                            <i class="fa-solid fa-sparkles"></i>
+                        </div>
+                        <span class="text-xs font-mono text-amber-300 font-semibold">00:00 &bull; MIDNIGHT</span>
+                        <h3 class="font-editorial text-lg font-bold text-amber-50 mt-1">Midnight Fireworx</h3>
+                        <p class="text-xs text-amber-100/75 mt-2 leading-relaxed">
+                            Grand gold-and-champagne pyrotechnic spectacle illuminating the night sky in honor of Leonard at 40.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 4. DRESS CODE, VENUE CONCIERGE, VIP PASS & GUEST ROLL     -->
+        <!-- ========================================================= -->
+        <section id="guestPassSection" class="space-y-8 pt-2">
+            <!-- Dress Code & Venue Split Cards -->
+            <div id="dresscode" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Dress Code Card -->
+                <div class="rounded-3xl p-8 border border-amber-400/35 flex flex-col justify-between" style="background: linear-gradient(155deg, rgba(26, 20, 7, 0.92), rgba(11, 11, 15, 0.96)); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(254, 240, 138, 0.18);">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/35 text-amber-300 text-xs font-bold tracking-widest uppercase mb-4">
+                            <i class="fa-solid fa-gem"></i> Strict VIP Attire
+                        </div>
+                        <h3 class="font-editorial text-2xl sm:text-3xl font-bold gold-gradient-text">Desert Royalty &bull; Black &amp; Gold</h3>
+                        <p class="text-sm text-amber-100/80 mt-3 leading-relaxed">
+                            Embrace regal sophistication. Guests are requested to dress in opulent evening wear featuring rich obsidian black, metallic gold, warm champagne, or royal ivory accents.
+                        </p>
+                    </div>
+
+                    <!-- Color Palette Swatches -->
+                    <div class="mt-8 pt-6 border-t border-amber-400/20">
+                        <p class="text-xs uppercase tracking-widest text-amber-300/90 mb-3 font-semibold">Approved Royal Palette</p>
+                        <div class="grid grid-cols-4 gap-3">
+                            <div class="text-center">
+                                <div class="h-12 rounded-xl bg-[#09090B] border border-amber-300/45 shadow-inner"></div>
+                                <span class="text-[11px] text-amber-100/80 mt-1.5 block">Obsidian</span>
+                            </div>
+                            <div class="text-center">
+                                <div class="h-12 rounded-xl bg-gradient-to-br from-[#fef08a] via-[#facc15] to-[#b45309] shadow-md"></div>
+                                <span class="text-[11px] text-amber-100/80 mt-1.5 block">24K Gold</span>
+                            </div>
+                            <div class="text-center">
+                                <div class="h-12 rounded-xl bg-[#F7E7CE] shadow-md"></div>
+                                <span class="text-[11px] text-amber-100/80 mt-1.5 block">Champagne</span>
+                            </div>
+                            <div class="text-center">
+                                <div class="h-12 rounded-xl bg-[#FAFAFA] shadow-md"></div>
+                                <span class="text-[11px] text-amber-100/80 mt-1.5 block">Royal Ivory</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Venue & Concierge Card -->
+                <div class="rounded-3xl p-8 border border-amber-400/35 flex flex-col justify-between" style="background: linear-gradient(155deg, rgba(26, 20, 7, 0.92), rgba(11, 11, 15, 0.96)); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(254, 240, 138, 0.18);">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/35 text-amber-300 text-xs font-bold tracking-widest uppercase mb-4">
+                            <i class="fa-solid fa-location-dot"></i> Thaba Moshate Resort &bull; Fetakgomo Tubatse
+                        </div>
+                        <h3 class="font-editorial text-2xl sm:text-3xl font-bold gold-gradient-text">The Oasis Royal Pavilion</h3>
+                        <p class="text-sm text-amber-100/80 mt-3 leading-relaxed">
+                            Thaba Moshate Hotel Casino and Convention Resort, Fetakgomo Tubatse &mdash; an exclusive gala sanctuary featuring private VIP lounges, valet arrival, and midnight fireworks.
+                        </p>
+
+                        <div class="mt-6 space-y-3 text-xs sm:text-sm text-amber-100/90">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-regular fa-calendar text-amber-300 w-5 text-center"></i>
+                                <span>Jan 1, 2027 &bull; Doors Open at 19:30 SAST Prompt</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-car text-amber-300 w-5 text-center"></i>
+                                <span>Complimentary VIP Chauffeur &amp; Valet Parking</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-shield-halved text-amber-300 w-5 text-center"></i>
+                                <span>Strictly By Digital VIP Pass Admission Only</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-amber-400/20 flex flex-wrap items-center justify-between gap-3">
+                        <span class="text-xs text-amber-300/90 font-mono">VIP CODE: LEONARD-XL-2027</span>
+                        <button type="button" id="copyVipCodeBtn" class="px-4 py-2 rounded-full bg-amber-400/15 hover:bg-amber-400/25 border border-amber-300/50 text-amber-200 text-xs font-semibold tracking-wider uppercase transition flex items-center gap-2 cursor-pointer">
+                            <i class="fa-regular fa-copy"></i> Copy VIP Code
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Confirm Your Presence, All-Access Royal Credential & Confirmed Guest Roll -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Confirm Your Presence Card (Left Column in Bottom Row) -->
+                <div id="rsvp" class="lg:col-span-5 confirm-presence-card rounded-3xl p-6 sm:p-7 backdrop-blur-md space-y-5">
+                    <div>
+                        <span class="text-xs font-bold tracking-[0.28em] uppercase text-amber-300">Confirm Your Presence</span>
+                        <h2 class="font-editorial text-2xl sm:text-3xl font-bold gold-gradient-text mt-1">Generate Your Royal VIP Pass</h2>
+                        <p class="text-xs text-amber-100/75 mt-1">
+                            Enter your details below to unlock your personalized gold-embossed digital entry credential.
+                        </p>
+                    </div>
+
+                    <!-- RSVP Form -->
+                    <form id="vip-rsvp-form" onsubmit="generateVipPass(event)" class="space-y-4">
+                        <div>
+                            <label for="guest-name" class="block text-xs uppercase tracking-wider text-amber-200/90 mb-1.5 font-semibold">Full Name &amp; Title</label>
+                            <input type="text"
+                                   id="guest-name"
+                                   required
+                                   placeholder="e.g. Chief Tshepo Mokoena"
+                                   class="w-full px-4 py-3 rounded-xl bg-black/80 border border-amber-300/35 text-amber-50 placeholder-amber-200/40 focus:outline-none focus:border-amber-300 text-sm transition" />
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div>
+                                <label for="guest-tier" class="block text-xs uppercase tracking-wider text-amber-200/90 mb-1.5 font-semibold">VIP Tier</label>
+                                <select id="guest-tier"
+                                        class="w-full px-3.5 py-3 rounded-xl bg-black/80 border border-amber-300/35 text-amber-100 focus:outline-none focus:border-amber-300 text-sm transition">
+                                    <option value="ROYAL COURT VIP">Royal Court VIP</option>
+                                    <option value="INNER CIRCLE">Inner Circle</option>
+                                    <option value="DIAMOND TABLE">Diamond Table</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="guest-count" class="block text-xs uppercase tracking-wider text-amber-200/90 mb-1.5 font-semibold">Guests</label>
+                                <select id="guest-count"
+                                        class="w-full px-3.5 py-3 rounded-xl bg-black/80 border border-amber-300/35 text-amber-100 focus:outline-none focus:border-amber-300 text-sm transition">
+                                    <option value="1 GUEST">1 Guest (Solo)</option>
+                                    <option value="2 GUESTS (VIP +1)">2 Guests (VIP +1)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="guest-wish" class="block text-xs uppercase tracking-wider text-amber-200/90 mb-1.5 font-semibold">Royal Birthday Toast / Wish</label>
+                            <input type="text"
+                                   id="guest-wish"
+                                   placeholder="Long live King Leonard at 40!"
+                                   class="w-full px-4 py-3 rounded-xl bg-black/80 border border-amber-300/35 text-amber-50 placeholder-amber-200/40 focus:outline-none focus:border-amber-300 text-sm transition" />
+                        </div>
+
+                        <button type="submit"
+                                class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-600 via-yellow-400 to-amber-500 text-slate-950 font-bold text-xs sm:text-sm tracking-widest uppercase shadow-[0_0_25px_rgba(234,179,8,0.35)] hover:brightness-110 active:scale-[0.99] transition cursor-pointer">
+                            <i class="fa-solid fa-crown mr-2"></i> Issue Official VIP Pass
+                        </button>
+                        <p id="presence-rsvp-status" class="hidden text-center text-xs text-amber-300 pt-0.5"></p>
+                    </form>
+
+                    <!-- Compact Issued Credential Summary -->
+                    <div id="digital-vip-pass" class="confirm-presence-pass relative rounded-2xl p-4 overflow-hidden">
+                        <div class="flex items-center justify-between gap-2 border-b border-amber-300/30 pb-2.5">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-crown text-amber-300 text-base"></i>
+                                <p class="font-editorial text-xs font-black tracking-widest gold-gradient-text uppercase">INSTANT PASS PREVIEW</p>
+                            </div>
+                            <span id="pass-tier-badge" class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500 via-yellow-300 to-amber-500 text-slate-950 font-bold text-[9px] tracking-widest uppercase">
+                                ROYAL COURT VIP
+                            </span>
+                        </div>
+                        <div class="pt-2.5 flex items-center justify-between gap-3 text-xs">
+                            <div class="min-w-0">
+                                <h4 id="pass-guest-name" class="font-editorial text-base font-bold text-amber-50 tracking-wide truncate">HONORED VIP GUEST</h4>
+                                <p id="pass-guest-meta" class="text-[11px] text-amber-200/75">1 GUEST &bull; BLACK &amp; GOLD GALA</p>
+                                <p id="pass-guest-wish" class="text-[11px] italic text-amber-100/85 truncate">&ldquo;Long live King Leonard at 40!&rdquo;</p>
+                            </div>
+                            <span id="pass-serial" class="shrink-0 text-[10px] font-mono text-amber-300">PASS ID: #XL-40-8892</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: All-Access Royal Credential & Confirmed Guest Roll Stacked Together -->
+                <div class="lg:col-span-7 space-y-8">
+                    <!-- Live Digital VIP Pass Card (All-Access Royal Credential) -->
+                    <div class="rounded-3xl p-6 sm:p-7 border-2 border-amber-300/60 space-y-5" style="background: linear-gradient(145deg, rgba(31, 23, 8, 0.96), rgba(11, 11, 15, 0.98), rgba(34, 25, 8, 0.95)); box-shadow: 0 20px 55px rgba(212, 175, 55, 0.22), inset 0 1px 0 rgba(254, 240, 138, 0.25);">
+                        <div class="flex items-center justify-between border-b border-amber-300/30 pb-4">
+                            <div class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-crown text-amber-300 text-xl"></i>
+                                <div>
+                                    <p class="font-editorial text-sm font-black tracking-widest gold-gradient-text uppercase">LEONARD AT 40</p>
+                                    <p class="text-[10px] tracking-[0.22em] text-amber-300/90 uppercase">All-Access Royal Credential</p>
+                                </div>
+                            </div>
+                            <span id="passCodeBadge" class="px-3 py-1 rounded-full bg-amber-400 text-slate-950 font-mono font-bold text-[10px] tracking-widest uppercase">
+                                GC-40-VIP
+                            </span>
+                        </div>
+
+                        <div class="space-y-3 text-sm">
+                            <div class="flex justify-between gap-4">
+                                <span class="text-amber-200/70">Admit Bearer</span>
+                                <span id="passGuestName" class="font-semibold text-amber-50 text-right">Awaiting Confirmation</span>
+                            </div>
+                            <div class="flex justify-between gap-4">
+                                <span class="text-amber-200/70">Hospitality Tier</span>
+                                <span id="passGuestTier" class="font-medium text-amber-300 text-right">Royal Table (VIP)</span>
+                            </div>
+                            <div class="flex justify-between gap-4">
+                                <span class="text-amber-200/70">Party Size</span>
+                                <span id="passPartySize" class="text-amber-100 text-right">1 Guest</span>
+                            </div>
+                            <div class="flex justify-between gap-4">
+                                <span class="text-amber-200/70">Soundtrack Pick</span>
+                                <span id="passSongPick" class="text-amber-100 text-right truncate max-w-[210px]">Impilo Yami (Uthando)</span>
+                            </div>
+                            <div class="pt-2 border-t border-dashed border-amber-300/30">
+                                <span class="block text-xs text-amber-200/70 mb-1">Royal Toast / Note</span>
+                                <p id="passNoteText" class="text-xs italic text-amber-100/95 bg-black/55 p-3 rounded-xl border border-amber-400/25">
+                                    "Here's to Leonard at 40 — stepping boldly into The Golden Chapter."
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3 pt-1">
+                            <button type="button" id="copyInviteBtn" class="flex-1 py-2.5 px-4 rounded-xl text-xs font-semibold uppercase tracking-wider border border-amber-300/50 text-amber-200 hover:bg-amber-400/15 transition cursor-pointer">
+                                Copy Gala Invite
+                            </button>
+                            <button type="button" id="printPassBtn" class="flex-1 py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-amber-600 via-yellow-400 to-amber-500 text-slate-950 hover:brightness-110 transition cursor-pointer">
+                                Print / Save Pass
+                            </button>
+                        </div>
+                        <p id="passActionFeedback" class="hidden text-xs text-center text-amber-300"></p>
+                    </div>
+
+                    <!-- Confirmed Guest Roll Ledger -->
+                    <div class="rounded-3xl p-6 sm:p-8 border border-amber-400/35 space-y-5" style="background: linear-gradient(155deg, rgba(25, 19, 7, 0.92), rgba(11, 11, 15, 0.96)); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(254, 240, 138, 0.16);">
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-400/20 pb-4">
+                            <div>
+                                <h3 class="font-editorial text-2xl font-bold uppercase tracking-wide gold-gradient-text">Confirmed Guest Roll</h3>
+                                <p class="text-xs text-amber-200/70">Stored locally on this device alongside n8n webhook submissions</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <select id="ledgerTierFilter" aria-label="Filter guests by tier" class="px-3 py-1.5 rounded-lg bg-slate-950/90 border border-amber-400/35 text-xs text-amber-100 focus:outline-none focus:border-amber-300">
+                                    <option value="ALL">All Tiers</option>
+                                    <option value="Royal Table">Royal Table</option>
+                                    <option value="Dune Lounge">Dune Lounge</option>
+                                    <option value="Midnight Toast">Midnight Toast</option>
+                                </select>
+                                <button type="button" id="exportLedgerBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-amber-300/50 bg-amber-400/15 text-amber-200 hover:bg-amber-400/25 transition cursor-pointer">
+                                    Export JSON
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="guestLedgerList" class="space-y-2.5 max-h-64 overflow-y-auto pr-1">
+                            <p id="emptyLedgerMsg" class="text-xs text-amber-200/70 py-5 text-center border border-dashed border-amber-400/35 rounded-xl bg-black/40">
+                                No local RSVPs recorded yet. Submit the form above to reserve a pass and populate the roll.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
+
+    <!-- Royal Golden Footer -->
+    <footer class="relative z-20 border-t border-amber-400/30 py-10 px-4 text-center" style="background: linear-gradient(180deg, rgba(16, 13, 6, 0.95), rgba(6, 6, 8, 0.98));">
+        <div class="max-w-4xl mx-auto space-y-2">
+            <i class="fa-solid fa-crown text-amber-300 text-xl mb-2"></i>
+            <p class="font-editorial text-base sm:text-lg font-bold tracking-[0.22em] gold-gradient-text uppercase">Leonard at 40 &bull; The Royal Milestone</p>
+            <p class="text-xs text-amber-200/70">Thaba Moshate Hotel Casino and Convention Resort &bull; Fetakgomo Tubatse &bull; Jan 1, 2027</p>
+            <p class="text-xs text-amber-100/55 pt-1">Crafted exclusively for the 40th VIP Birthday Celebration. Long Live the King.</p>
+        </div>
+    </footer>
 
     <!-- Gold & Royal White Fireworks, Audio & n8n Webhook Engine -->
     <script>
         const N8N_WEBHOOK_URL = 'http://localhost:5678/webhook-test/6a904fe5-c165-4557-b993-aacb8a8b9008';
+        const LEDGER_STORAGE_KEY = 'golden_chapter_rsvps_v1';
+        const GALA_START_SAST = (() => {
+        const parsed = Date.parse('2027-01-01T19:30:00+02:00');
+        return Number.isFinite(parsed) ? parsed : Date.UTC(2027, 0, 1, 17, 30, 0);
+        })();
 
-        // Fireworks Engine
+        function setCountdownText(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = String(val).padStart(2, '0');
+        }
+
+        function updateCountdown() {
+        const now = Date.now();
+        const diff = Math.max(0, GALA_START_SAST - now);
+        const totalSeconds = Math.floor(diff / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const mins = Math.floor((totalSeconds % 3600) / 60);
+        const secs = totalSeconds % 60;
+
+        setCountdownText('cdDays', days);
+        setCountdownText('cdHours', hours);
+        setCountdownText('cdMins', mins);
+        setCountdownText('cdSecs', secs);
+        }
+
+        if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', updateCountdown, { once: true });
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 250);
+        window.addEventListener('pageshow', updateCountdown);
+        window.addEventListener('load', updateCountdown);
+
         const canvas = document.getElementById('fireworksCanvas');
         const ctx = canvas.getContext('2d');
         let width = canvas.width = window.innerWidth;
@@ -247,11 +855,11 @@
         });
 
         const palette = [
-        '#fef08a', // champagne gold
-        '#facc15', // bright gold
-        '#f59e0b', // amber gold
-        '#ffffff', // royal white
-        '#fde68a'  // warm cream gold
+        '#fef08a',
+        '#facc15',
+        '#f59e0b',
+        '#ffffff',
+        '#fde68a'
         ];
 
         class Particle {
@@ -379,76 +987,610 @@
         requestAnimationFrame(animate);
         setTimeout(() => launchSalvo(4), 500);
 
-        // Local Audio Player
-        const galaAudio = document.getElementById('galaAudio');
-        const songSelect = document.getElementById('songRequest');
-        const toggleMusicBtn = document.getElementById('toggleMusicBtn');
-        const audioNotice = document.getElementById('audioNotice');
+        const TRACK_METADATA = [
+        {
+        pill: 'TRACK 01 • AFRO-SOUL / AMAPIANO ANTHEM',
+        title: 'IMPILO YAMI (UTHANDO)',
+        edition: 'Royal VIP Edition',
+        fallbackDuration: '4:05'
+        },
+        {
+        pill: 'TRACK 02 • AFRO-HOUSE / AMAPIANO GROOVE',
+        title: 'UKUSHONA KWELANGA',
+        edition: 'Sunset Desert Rhythm',
+        fallbackDuration: '4:32'
+        }
+        ];
 
-        function setTrackSource(playNow = false) {
-        const selected = songSelect.options[songSelect.selectedIndex];
-        galaAudio.src = selected.dataset.src;
-        audioNotice.classList.add('hidden');
-        if (playNow) {
-        galaAudio.play().then(() => {
-        toggleMusicBtn.textContent = 'Music: ON';
-        }).catch(() => {
-        toggleMusicBtn.textContent = 'Music: OFF';
-        audioNotice.textContent = `Add ${selected.dataset.src.replace('./', '')} to play audio in the browser.`;
+        const galaAudio = document.getElementById('galaAudio');
+        const ROYAL_TRACKS = [
+        {
+        value: 'Impilo Yami (My Life) – Soulful Deep Amapiano',
+        textContent: 'Impilo Yami (Uthando) — Afro-Soul / Amapiano Anthem',
+        src: './assets/audio/Impilo%20Yami%20(My%20Life)%20%E2%80%93%20Soulful%20Deep%20Amapiano%20_%20Emotional%20Love%20&%20Pain%20Anthem.%20[orxIxOLsyTM].mp3',
+        altSrc: './assets/audio/Impilo Yami (My Life) – Soulful Deep Amapiano _ Emotional Love & Pain Anthem. [orxIxOLsyTM].mp3',
+        chordFreqs: [220.0, 261.63, 329.63, 392.0],
+        pulseBpm: 112
+        },
+        {
+        value: 'Ukushona Kwelanga – Sunset Afro-House Groove',
+        textContent: 'Ukushona Kwelanga — Afro-House / Amapiano Groove',
+        src: './assets/audio/Ukushona%20Kwelanga.mp3',
+        altSrc: './assets/audio/Ukushona Kwelanga.mp3',
+        chordFreqs: [196.0, 246.94, 293.66, 369.99],
+        pulseBpm: 118
+        }
+        ];
+
+        const songSelect = document.getElementById('songRequest') || {
+        selectedIndex: 0,
+        get value() {
+        const idx = Math.max(0, Math.min(ROYAL_TRACKS.length - 1, this.selectedIndex));
+        return ROYAL_TRACKS[idx].value;
+        },
+        options: ROYAL_TRACKS.map(t => ({
+        value: t.value,
+        textContent: t.textContent,
+        dataset: { src: t.src, altSrc: t.altSrc }
+        })),
+        addEventListener() {}
+        };
+        const toggleMusicBtn = document.getElementById('toggleMusicBtn');
+        const deckPlayPauseBtn = document.getElementById('deckPlayPauseBtn');
+        const deckPlayIcon = document.getElementById('deckPlayIcon');
+        const deckPauseIcon = document.getElementById('deckPauseIcon');
+        const prevTrackBtn = document.getElementById('prevTrackBtn');
+        const nextTrackBtn = document.getElementById('nextTrackBtn');
+        const playerTrackPill = document.getElementById('playerTrackPill');
+        const playerTrackTitle = document.getElementById('playerTrackTitle');
+        const playerTrackSubtitle = document.getElementById('playerTrackSubtitle');
+        const trackCurrentTimeEl = document.getElementById('trackCurrentTime');
+        const trackDurationTimeEl = document.getElementById('trackDurationTime');
+        const trackSeekSlider = document.getElementById('trackSeekSlider');
+        const trackVolumeSlider = document.getElementById('trackVolumeSlider');
+        const muteToggleBtn = document.getElementById('muteToggleBtn');
+        const soundtrackEqBox = document.getElementById('soundtrackEqBox');
+        const linkLocalMp3Btn = document.getElementById('linkLocalMp3Btn');
+        const linkLocalMp3Label = document.getElementById('linkLocalMp3Label');
+        const localMp3Input = document.getElementById('localMp3Input');
+        const soundtrackCards = Array.from(document.querySelectorAll('.soundtrack-card'));
+        const audioNotice = document.getElementById('audioNotice');
+        function showAudioNotice(message) {
+        if (!audioNotice) return;
+        audioNotice.textContent = message;
         audioNotice.classList.remove('hidden');
+        }
+        function clearAudioNotice() {
+        if (!audioNotice) return;
+        audioNotice.textContent = '';
+        audioNotice.classList.add('hidden');
+        }
+        let isMusicPlaying = false;
+        let localObjectUrls = {};
+
+        galaAudio.volume = parseFloat(trackVolumeSlider.value || '0.85');
+
+        function formatSeconds(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return '0:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${m}:${String(s).padStart(2, '0')}`;
+        }
+
+        function syncSoundtrackCards(playing) {
+        const idx = Math.max(0, songSelect.selectedIndex);
+        const meta = TRACK_METADATA[idx] || TRACK_METADATA[0];
+
+        playerTrackPill.textContent = meta.pill;
+        playerTrackTitle.textContent = meta.title;
+        playerTrackSubtitle.textContent = `${meta.edition} • ${playing ? 'Now Playing' : 'Ready to Play'}`;
+        if (!Number.isFinite(galaAudio.duration) || galaAudio.duration <= 0) {
+        trackDurationTimeEl.textContent = meta.fallbackDuration;
+        }
+
+        if (playing) {
+        deckPlayIcon.classList.add('hidden');
+        deckPauseIcon.classList.remove('hidden');
+        soundtrackEqBox.classList.add('eq-active');
+        } else {
+        deckPlayIcon.classList.remove('hidden');
+        deckPauseIcon.classList.add('hidden');
+        soundtrackEqBox.classList.remove('eq-active');
+        }
+
+        soundtrackCards.forEach((card, i) => {
+        const isSelected = i === idx;
+        card.classList.toggle('border-amber-300', isSelected);
+        card.classList.toggle('border-amber-400/25', !isSelected);
+
+        const numBox = card.querySelector('.track-num-box');
+        if (numBox) {
+        numBox.className = isSelected
+        ? 'track-num-box w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-300/50 text-amber-200 font-serif font-bold text-sm flex items-center justify-center shrink-0 group-hover:bg-amber-400 group-hover:text-slate-950 transition'
+        : 'track-num-box w-10 h-10 rounded-xl bg-black/70 border border-amber-400/30 text-amber-300 font-serif font-bold text-sm flex items-center justify-center shrink-0 group-hover:bg-amber-400 group-hover:text-slate-950 transition';
+        }
+
+        const pill = card.querySelector('.track-status-pill');
+        if (pill) {
+        if (isSelected && playing) {
+        pill.textContent = 'PLAYING';
+        pill.className = 'track-status-pill shrink-0 text-[10px] font-bold uppercase tracking-wider text-slate-950 px-3 py-1 rounded-full bg-amber-400';
+        } else if (isSelected) {
+        pill.textContent = 'SELECTED';
+        pill.className = 'track-status-pill shrink-0 text-[10px] font-bold uppercase tracking-wider text-amber-200 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/50';
+        } else {
+        pill.textContent = 'PLAY';
+        pill.className = 'track-status-pill shrink-0 text-[10px] font-bold uppercase tracking-wider text-amber-200/80 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30';
+        }
+        }
         });
         }
+
+        function setMusicButtonState(playing) {
+        isMusicPlaying = playing;
+        toggleMusicBtn.textContent = playing ? 'Music: ON' : 'Music: OFF';
+        toggleMusicBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+        toggleMusicBtn.classList.toggle('bg-amber-400', playing);
+        toggleMusicBtn.classList.toggle('text-slate-950', playing);
+        toggleMusicBtn.classList.toggle('font-semibold', playing);
+        toggleMusicBtn.classList.toggle('text-amber-200', !playing);
+        syncSoundtrackCards(playing);
         }
+
+        let synthCtx = null;
+        let synthTimer = null;
+        let usingSynthFallback = false;
+
+        function stopSynthFallback() {
+        if (synthTimer) {
+        clearInterval(synthTimer);
+        synthTimer = null;
+        }
+        usingSynthFallback = false;
+        }
+
+        function startSynthFallback(trackIdx) {
+        try {
+        stopSynthFallback();
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return false;
+        if (!synthCtx) synthCtx = new AudioContextClass();
+        if (synthCtx.state === 'suspended') synthCtx.resume();
+
+        const track = ROYAL_TRACKS[trackIdx] || ROYAL_TRACKS[0];
+        const freqs = track.chordFreqs || [220, 261.63, 329.63, 392];
+        const beatMs = Math.round((60 / (track.pulseBpm || 112)) * 500);
+        let step = 0;
+
+        const playStep = () => {
+        if (!isMusicPlaying || !usingSynthFallback || !synthCtx) return;
+        const now = synthCtx.currentTime;
+        // Warm log-drum / bass note
+        const bassOsc = synthCtx.createOscillator();
+        const bassGain = synthCtx.createGain();
+        bassOsc.type = 'sine';
+        const bassFreq = (freqs[step % freqs.length] || 220) * 0.5;
+        bassOsc.frequency.setValueAtTime(bassFreq * 1.4, now);
+        bassOsc.frequency.exponentialRampToValueAtTime(bassFreq, now + 0.09);
+        bassGain.gain.setValueAtTime(0.001, now);
+        bassGain.gain.linearRampToValueAtTime(galaAudio.muted ? 0 : Math.min(0.16, galaAudio.volume * 0.18), now + 0.02);
+        bassGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.28);
+        bassOsc.connect(bassGain).connect(synthCtx.destination);
+        bassOsc.start(now);
+        bassOsc.stop(now + 0.3);
+
+        // Shimmering gold pad chord every 4 steps
+        if (step % 4 === 0) {
+        freqs.forEach((f, i) => {
+        const padOsc = synthCtx.createOscillator();
+        const padGain = synthCtx.createGain();
+        padOsc.type = i % 2 === 0 ? 'triangle' : 'sine';
+        padOsc.frequency.setValueAtTime(f, now);
+        padGain.gain.setValueAtTime(0.0005, now);
+        padGain.gain.linearRampToValueAtTime(galaAudio.muted ? 0 : Math.min(0.045, galaAudio.volume * 0.05), now + 0.12);
+        padGain.gain.exponentialRampToValueAtTime(0.0004, now + 1.1);
+        padOsc.connect(padGain).connect(synthCtx.destination);
+        padOsc.start(now);
+        padOsc.stop(now + 1.15);
+        });
+        }
+        step++;
+        };
+
+        usingSynthFallback = true;
+        playStep();
+        synthTimer = setInterval(playStep, beatMs);
+        setMusicButtonState(true);
+        return true;
+        } catch (err) {
+        console.warn('Synth fallback unavailable:', err);
+        return false;
+        }
+        }
+
+        function loadSelectedTrack(autoplay = false) {
+        const idx = Math.max(0, songSelect.selectedIndex);
+        const selected = songSelect.options[idx];
+        const nextSrc = localObjectUrls[idx] || (selected ? selected.dataset.src : '');
+        clearAudioNotice();
+        syncSoundtrackCards(isMusicPlaying && !autoplay);
+
+        if (!autoplay) {
+        stopSynthFallback();
+        }
+
+        if (!nextSrc) {
+        galaAudio.pause();
+        galaAudio.removeAttribute('src');
+        galaAudio.load();
+        if (autoplay) {
+        startSynthFallback(idx);
+        } else {
+        setMusicButtonState(false);
+        }
+        return;
+        }
+
+        const currentSrcAttr = galaAudio.getAttribute('src') || '';
+        const trackChanged = currentSrcAttr !== nextSrc;
+
+        if (trackChanged) {
+        galaAudio.src = nextSrc;
+        galaAudio.load();
+        trackCurrentTimeEl.textContent = '0:00';
+        trackSeekSlider.value = 0;
+        }
+
+        if (autoplay) {
+        const playPromise = galaAudio.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+        playPromise.then(() => {
+        stopSynthFallback();
+        clearAudioNotice();
+        setMusicButtonState(true);
+        }).catch(() => {
+        startSynthFallback(idx);
+        });
+        } else {
+        setMusicButtonState(!galaAudio.paused);
+        }
+        } else if (trackChanged) {
+        galaAudio.pause();
+        setMusicButtonState(false);
+        }
+        }
+
+        function togglePlayTrack(trackIdx = null) {
+        if (typeof trackIdx === 'number' && songSelect.options[trackIdx]) {
+        const alreadySelected = songSelect.selectedIndex === trackIdx;
+        songSelect.selectedIndex = trackIdx;
+        syncLivePassPreview();
+        if (alreadySelected && isMusicPlaying) {
+        stopSynthFallback();
+        galaAudio.pause();
+        setMusicButtonState(false);
+        return;
+        }
+        loadSelectedTrack(true);
+        return;
+        }
+        if (!isMusicPlaying) {
+        loadSelectedTrack(true);
+        } else {
+        stopSynthFallback();
+        galaAudio.pause();
+        setMusicButtonState(false);
+        }
+        }
+
+        galaAudio.addEventListener('loadedmetadata', () => {
+        if (Number.isFinite(galaAudio.duration) && galaAudio.duration > 0) {
+        trackDurationTimeEl.textContent = formatSeconds(galaAudio.duration);
+        }
+        });
+
+        galaAudio.addEventListener('timeupdate', () => {
+        if (Number.isFinite(galaAudio.duration) && galaAudio.duration > 0) {
+        trackCurrentTimeEl.textContent = formatSeconds(galaAudio.currentTime);
+        trackSeekSlider.value = String((galaAudio.currentTime / galaAudio.duration) * 100);
+        }
+        });
+
+        trackSeekSlider.addEventListener('input', () => {
+        if (Number.isFinite(galaAudio.duration) && galaAudio.duration > 0) {
+        const pct = parseFloat(trackSeekSlider.value || '0') / 100;
+        galaAudio.currentTime = pct * galaAudio.duration;
+        trackCurrentTimeEl.textContent = formatSeconds(galaAudio.currentTime);
+        }
+        });
+
+        trackVolumeSlider.addEventListener('input', () => {
+        galaAudio.volume = parseFloat(trackVolumeSlider.value || '0.85');
+        galaAudio.muted = galaAudio.volume === 0;
+        });
+
+        muteToggleBtn.addEventListener('click', () => {
+        galaAudio.muted = !galaAudio.muted;
+        muteToggleBtn.classList.toggle('opacity-50', galaAudio.muted);
+        });
+
+        linkLocalMp3Btn.addEventListener('click', () => localMp3Input.click());
+
+        localMp3Input.addEventListener('change', () => {
+        const file = localMp3Input.files && localMp3Input.files[0];
+        if (!file) return;
+        const idx = Math.max(0, songSelect.selectedIndex);
+        if (localObjectUrls[idx]) {
+        URL.revokeObjectURL(localObjectUrls[idx]);
+        }
+        localObjectUrls[idx] = URL.createObjectURL(file);
+        linkLocalMp3Label.textContent = file.name.slice(0, 18) + (file.name.length > 18 ? '…' : '');
+        loadSelectedTrack(true);
+        });
 
         galaAudio.addEventListener('error', () => {
-        const selected = songSelect.options[songSelect.selectedIndex];
-        toggleMusicBtn.textContent = 'Music: OFF';
-        audioNotice.textContent = `Audio file not found yet at ${selected.dataset.src} — save your track there to play it.`;
-        audioNotice.classList.remove('hidden');
-        });
-
-        setTrackSource(false);
-
-        songSelect.addEventListener('change', () => {
-        setTrackSource(!galaAudio.paused);
-        });
-
-        toggleMusicBtn.addEventListener('click', () => {
-        if (galaAudio.paused) {
-        setTrackSource(true);
-        } else {
         galaAudio.pause();
-        toggleMusicBtn.textContent = 'Music: OFF';
+        if (isMusicPlaying) {
+        startSynthFallback(Math.max(0, songSelect.selectedIndex));
+        } else {
+        setMusicButtonState(false);
         }
         });
 
-        // Interactive Controls
+        galaAudio.addEventListener('pause', () => {
+        if (!galaAudio.ended) {
+        setMusicButtonState(false);
+        }
+        });
+
+        galaAudio.addEventListener('playing', () => {
+        clearAudioNotice();
+        setMusicButtonState(true);
+        });
+
+        loadSelectedTrack(false);
+
+        songSelect.addEventListener('change', () => {
+        loadSelectedTrack(isMusicPlaying);
+        syncLivePassPreview();
+        });
+
+        soundtrackCards.forEach((card) => {
+        const selectAndPlay = () => {
+        const idx = Number(card.dataset.trackIndex || 0);
+        if (songSelect.options[idx]) {
+        songSelect.selectedIndex = idx;
+        syncLivePassPreview();
+        loadSelectedTrack(true);
+        }
+        };
+        card.addEventListener('click', selectAndPlay);
+        card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectAndPlay();
+        }
+        });
+        });
+
+        prevTrackBtn.addEventListener('click', () => {
+        const nextIdx = (songSelect.selectedIndex - 1 + songSelect.options.length) % songSelect.options.length;
+        songSelect.selectedIndex = nextIdx;
+        syncLivePassPreview();
+        loadSelectedTrack(isMusicPlaying);
+        });
+
+        nextTrackBtn.addEventListener('click', () => {
+        const nextIdx = (songSelect.selectedIndex + 1) % songSelect.options.length;
+        songSelect.selectedIndex = nextIdx;
+        syncLivePassPreview();
+        loadSelectedTrack(isMusicPlaying);
+        });
+
+        deckPlayPauseBtn.addEventListener('click', () => togglePlayTrack());
+        toggleMusicBtn.addEventListener('click', () => togglePlayTrack());
+
         document.getElementById('launchSalvoBtn').addEventListener('click', () => launchSalvo(6));
 
         const toggleBtn = document.getElementById('toggleFireworksBtn');
         toggleBtn.addEventListener('click', () => {
         fireworksEnabled = !fireworksEnabled;
         toggleBtn.textContent = `Fireworks: ${fireworksEnabled ? 'ON' : 'OFF'}`;
+        toggleBtn.setAttribute('aria-pressed', fireworksEnabled ? 'true' : 'false');
+        toggleBtn.classList.toggle('bg-amber-400/10', fireworksEnabled);
         });
 
         window.addEventListener('click', (e) => {
-        if (e.target.closest('button, input, select, form')) return;
+        if (e.target.closest('button, input, select, form, a, [role="button"]')) return;
         rockets.push(new Rocket(e.clientX, e.clientY));
         });
 
-        // RSVP Submission to n8n GET Webhook
-        document.getElementById('rsvpForm').addEventListener('submit', async (e) => {
+        const guestNameInput = document.getElementById('guestName') || document.getElementById('guest-name');
+        const guestTierSelect = document.getElementById('guestTier') || document.getElementById('guest-tier');
+        const guestEmailInput = document.getElementById('guestEmail');
+        const plusOnesInput = document.getElementById('plusOnes');
+        const toastNoteInput = document.getElementById('guestToastNote') || document.getElementById('guest-wish');
+        const ledgerListEl = document.getElementById('guestLedgerList');
+        const ledgerFilterEl = document.getElementById('ledgerTierFilter');
+
+        function generatePassCode(name = 'VIP') {
+        const clean = (name || 'VIP').replace(/[^A-Za-z]/g, '').toUpperCase().slice(0, 3).padEnd(3, 'X');
+        const num = Math.floor(100 + Math.random() * 900);
+        return `GC40-${clean}-${num}`;
+        }
+
+        function syncLivePassPreview(customCode = null) {
+        const nameVal = (guestNameInput?.value || '').trim() || 'Awaiting Confirmation';
+        const tierVal = guestTierSelect?.value || 'Royal Table (VIP)';
+        const plusOnes = Math.max(0, Math.min(5, parseInt(plusOnesInput?.value || '0', 10) || 0));
+        const totalGuests = 1 + plusOnes;
+        const songLabel = songSelect.options[songSelect.selectedIndex]?.textContent.trim() || songSelect.value;
+        const noteVal = (toastNoteInput?.value || '').trim() || '"Here\'s to Leonard at 40 — stepping boldly into The Golden Chapter."';
+
+        document.getElementById('passGuestName').textContent = nameVal;
+        document.getElementById('passGuestTier').textContent = tierVal;
+        document.getElementById('passPartySize').textContent = `${totalGuests} ${totalGuests === 1 ? 'Guest' : 'Guests'}`;
+        document.getElementById('passSongPick').textContent = songLabel;
+        document.getElementById('passNoteText').textContent = noteVal;
+        document.getElementById('heroPassBadge').textContent = tierVal === 'Royal Table' ? 'Royal Table VIP' : tierVal;
+        if (customCode) {
+        document.getElementById('passCodeBadge').textContent = customCode;
+        }
+        }
+
+        [guestNameInput, guestTierSelect, plusOnesInput, toastNoteInput].forEach(el => {
+        if (!el) return;
+        el.addEventListener('input', () => syncLivePassPreview());
+        el.addEventListener('change', () => syncLivePassPreview());
+        });
+
+        function readLedger() {
+        try {
+        const raw = localStorage.getItem(LEDGER_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+        } catch {
+        return [];
+        }
+        }
+
+        function writeLedger(entries) {
+        try {
+        localStorage.setItem(LEDGER_STORAGE_KEY, JSON.stringify(entries));
+        } catch {
+        // Ignore storage quota errors
+        }
+        }
+
+        function renderLedger() {
+        const filter = ledgerFilterEl.value;
+        const entries = readLedger().filter(item => filter === 'ALL' || item.guestTier === filter);
+
+        ledgerListEl.innerHTML = '';
+        if (!entries.length) {
+        const empty = document.createElement('p');
+        empty.className = 'text-xs text-amber-200/70 py-5 text-center border border-dashed border-amber-400/35 rounded-xl bg-black/40';
+        empty.textContent = filter === 'ALL'
+        ? 'No local RSVPs recorded yet. Submit the form above to reserve a pass and populate the roll.'
+        : `No guests listed under "${filter}" yet.`;
+        ledgerListEl.appendChild(empty);
+        return;
+        }
+
+        entries.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'p-3.5 rounded-xl border border-amber-400/30 flex flex-wrap items-center justify-between gap-2 text-xs';
+        row.style.background = 'linear-gradient(155deg, rgba(28, 21, 7, 0.92), rgba(10, 10, 14, 0.96))';
+
+        const left = document.createElement('div');
+        left.className = 'space-y-0.5';
+
+        const title = document.createElement('p');
+        title.className = 'font-semibold text-amber-50';
+        title.textContent = `${item.guestName} · ${item.guestTier}`;
+
+        const meta = document.createElement('p');
+        meta.className = 'text-amber-200/70';
+        meta.textContent = `Pass ${item.passCode} · ${item.totalGuests} guest(s) · ${item.syncState}`;
+
+        left.appendChild(title);
+        left.appendChild(meta);
+
+        const songTag = document.createElement('span');
+        songTag.className = 'px-2.5 py-1 rounded-full bg-amber-400/15 border border-amber-300/45 text-amber-200 max-w-[200px] truncate';
+        songTag.textContent = item.songRequest;
+
+        row.appendChild(left);
+        row.appendChild(songTag);
+        ledgerListEl.appendChild(row);
+        });
+        }
+
+        ledgerFilterEl.addEventListener('change', renderLedger);
+        renderLedger();
+
+        document.getElementById('copyVipCodeBtn').addEventListener('click', async () => {
+        const feedback = document.getElementById('passActionFeedback');
+        const codeText = document.getElementById('passCodeBadge').textContent.trim();
+        try {
+        await navigator.clipboard.writeText(codeText);
+        feedback.textContent = `Copied VIP pass code ${codeText} to clipboard.`;
+        } catch {
+        feedback.textContent = `VIP Pass Code: ${codeText}`;
+        }
+        feedback.classList.remove('hidden');
+        });
+
+        document.getElementById('copyInviteBtn').addEventListener('click', async () => {
+        const feedback = document.getElementById('passActionFeedback');
+        const inviteText = `Leonard at 40: The Golden Chapter — Jan 1, 2027 at Thaba Moshate Hotel Casino and Convention Resort, Fetakgomo Tubatse. RSVP & Pass: ${window.location.href}`;
+        try {
+        await navigator.clipboard.writeText(inviteText);
+        feedback.textContent = 'Gala invitation link & details copied to clipboard.';
+        } catch {
+        feedback.textContent = inviteText;
+        }
+        feedback.classList.remove('hidden');
+        });
+
+        document.getElementById('printPassBtn').addEventListener('click', () => {
+        window.print();
+        });
+
+        document.getElementById('exportLedgerBtn').addEventListener('click', () => {
+        const feedback = document.getElementById('passActionFeedback');
+        const dataStr = JSON.stringify(readLedger(), null, 2);
+        const blob = new Blob([dataStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'golden-chapter-rsvps.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        feedback.textContent = 'Exported golden-chapter-rsvps.json.';
+        feedback.classList.remove('hidden');
+        });
+
+        const legacyRsvpForm = document.getElementById('rsvpForm');
+        if (legacyRsvpForm) legacyRsvpForm.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const guestName = document.getElementById('guestName').value.trim();
-        const guestTier = document.getElementById('guestTier').value;
+        const guestName = (guestNameInput?.value || '').trim();
+        const guestTier = guestTierSelect?.value || 'Royal Table';
+        const guestEmail = (guestEmailInput?.value || '').trim();
+        const plusOnes = Math.max(0, Math.min(5, parseInt(plusOnesInput?.value || '0', 10) || 0));
         const songRequest = songSelect.value;
+        const toastNote = (toastNoteInput?.value || '').trim();
+        const passCode = generatePassCode(guestName);
         const status = document.getElementById('rsvpStatus');
 
+        syncLivePassPreview(passCode);
+        if (status) {
         status.textContent = `Sending RSVP for ${guestName} (${guestTier})...`;
         status.classList.remove('hidden');
+        }
+
+        const record = {
+        passCode,
+        guestName,
+        guestTier,
+        guestEmail,
+        plusOnes,
+        totalGuests: 1 + plusOnes,
+        songRequest,
+        toastNote,
+        submittedAtSAST: new Date().toLocaleString('en-ZA', { timeZone: 'Africa/Johannesburg' }),
+        syncState: 'Pending n8n'
+        };
 
         try {
-        const params = new URLSearchParams({ guestName, guestTier, songRequest });
+        const params = new URLSearchParams({
+        guestName,
+        guestTier,
+        songRequest,
+        guestEmail,
+        plusOnes: String(plusOnes),
+        toastNote,
+        passCode
+        });
         const response = await fetch(`${N8N_WEBHOOK_URL}?${params.toString()}`, {
         method: 'GET'
         });
@@ -457,15 +1599,108 @@
         throw new Error(`HTTP ${response.status}`);
         }
 
-        status.textContent = `Confirmed for ${guestName} — ${guestTier} ("${songRequest}"). Your royal pass is reserved.`;
+        record.syncState = 'Synced with n8n';
+        const currentEntries = readLedger();
+        currentEntries.unshift(record);
+        writeLedger(currentEntries);
+        renderLedger();
+
+        if (status) status.textContent = `Confirmed for ${guestName} — ${guestTier} (Pass ${passCode}). Your royal pass is reserved.`;
         launchSalvo(7);
-        setTrackSource(true);
+        loadSelectedTrack(true);
         e.target.reset();
-        setTrackSource(false);
+        loadSelectedTrack(false);
+        syncLivePassPreview(passCode);
         } catch (err) {
-        status.textContent = `Could not reach n8n webhook (${err.message}). Click "Execute workflow" in n8n or start the local server.`;
+        record.syncState = 'Saved Locally (n8n Offline)';
+        const currentEntries = readLedger();
+        currentEntries.unshift(record);
+        writeLedger(currentEntries);
+        renderLedger();
+
+        if (status) status.textContent = `Pass ${passCode} saved locally for ${guestName}. Could not reach n8n webhook (${err.message}).`;
         }
         });
+
+        function generateVipPass(event) {
+        if (event) event.preventDefault();
+        const nameInput = document.getElementById('guest-name');
+        const tierSelect = document.getElementById('guest-tier');
+        const countSelect = document.getElementById('guest-count');
+        const wishInput = document.getElementById('guest-wish');
+
+        const guestName = (nameInput?.value || '').trim() || 'HONORED VIP GUEST';
+        const tier = tierSelect?.value || 'ROYAL COURT VIP';
+        const guestCount = countSelect?.value || '1 GUEST';
+        const wish = (wishInput?.value || '').trim() || 'Long live King Leonard at 40!';
+        const serialNum = Math.floor(1000 + Math.random() * 9000);
+        const passId = `PASS ID: #XL-40-${serialNum}`;
+
+        document.getElementById('pass-guest-name').textContent = guestName.toUpperCase();
+        document.getElementById('pass-tier-badge').textContent = tier;
+        document.getElementById('pass-guest-meta').textContent = `${guestCount} • BLACK & GOLD GALA`;
+        document.getElementById('pass-guest-wish').textContent = `"${wish}"`;
+        document.getElementById('pass-serial').textContent = passId;
+
+        if (guestNameInput) guestNameInput.value = guestName;
+        if (toastNoteInput) toastNoteInput.value = wish;
+        const parsedGuests = guestCount.startsWith('2') ? 2 : 1;
+        if (typeof syncLivePassPreview === 'function') {
+        syncLivePassPreview(`XL-40-${serialNum}`);
+        document.getElementById('passPartySize').textContent = `${parsedGuests} ${parsedGuests === 1 ? 'Guest' : 'Guests'}`;
+        }
+
+        // Persist to Confirmed Guest Roll ledger
+        if (typeof readLedger === 'function' && typeof writeLedger === 'function' && typeof renderLedger === 'function') {
+        const songLabel = songSelect.options[songSelect.selectedIndex]?.textContent.trim() || songSelect.value || 'Impilo Yami (Uthando)';
+        const normalizedTier = tier.includes('DIAMOND') ? 'Royal Table' : tier.includes('INNER') ? 'Dune Lounge' : 'Royal Table';
+        const ledgerEntries = readLedger();
+        ledgerEntries.unshift({
+        passCode: `XL-40-${serialNum}`,
+        guestName,
+        guestTier: normalizedTier,
+        totalGuests: parsedGuests,
+        songRequest: songLabel,
+        toastNote: wish,
+        syncState: 'Issued VIP Pass'
+        });
+        writeLedger(ledgerEntries);
+        renderLedger();
+        }
+
+        const statusEl = document.getElementById('presence-rsvp-status');
+        if (statusEl) {
+        statusEl.textContent = `Official VIP Pass issued for ${guestName} (${tier} • #XL-40-${serialNum}).`;
+        statusEl.classList.remove('hidden');
+        }
+
+        if (typeof launchSalvo === 'function') {
+        launchSalvo(5);
+        }
+        }
+
+        (() => {
+        const pName = document.getElementById('guest-name');
+        const pTier = document.getElementById('guest-tier');
+        const pCount = document.getElementById('guest-count');
+        const pWish = document.getElementById('guest-wish');
+        const liveSync = () => {
+        const gName = (pName?.value || '').trim() || 'HONORED VIP GUEST';
+        const gTier = pTier?.value || 'ROYAL COURT VIP';
+        const gCount = pCount?.value || '1 GUEST';
+        const gWish = (pWish?.value || '').trim() || 'Long live King Leonard at 40!';
+        document.getElementById('pass-guest-name').textContent = gName.toUpperCase();
+        document.getElementById('pass-tier-badge').textContent = gTier;
+        document.getElementById('pass-guest-meta').textContent = `${gCount} • BLACK & GOLD GALA`;
+        document.getElementById('pass-guest-wish').textContent = `"${gWish}"`;
+        };
+        [pName, pTier, pCount, pWish].forEach(el => {
+        if (el) {
+        el.addEventListener('input', liveSync);
+        el.addEventListener('change', liveSync);
+        }
+        });
+        })();
     </script>
 </body>
 </html>
