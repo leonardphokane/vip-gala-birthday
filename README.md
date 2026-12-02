@@ -86,6 +86,39 @@ The RSVP pipeline is wired to an `n8n` (`v2.49.8`) automation workflow:
 * **Transform:** `Code` node normalizing guest details with an `Africa/Johannesburg` (`SAST`) timestamp and `isVipPriority` flag (`guestTier === "Royal Table"`)
 * **Routing & Storage:** `IF` node splitting VIP vs. standard guests into the `golden_chapter_rsvps` SQLite Data Table (`guestName`, `guestTier`, `isVipPriority`, `songRequest`, `receivedAtSAST`, `status`)
 
+### Building & Connecting the n8n Workflow (From Setup to Live App)
+
+1. **Install & start n8n:**
+   - **Docker:**
+     ```bash
+     docker run -it --rm \
+       --name n8n \
+       -p 5678:5678 \
+       -v n8n_data:/home/node/.n8n \
+       docker.n8n.io/n8nio/n8n
+     ```
+   - **npx:**
+     ```bash
+     npx n8n
+     ```
+   - Open `http://localhost:5678` and finish owner setup.
+
+2. **Configure the Webhook trigger node:**
+   - Create a new workflow and add a **Webhook** node set to `GET` with path `6a904fe5-c165-4557-b993-aacb8a8b9008` (matching `N8N_WEBHOOK_URL` in `index.html`).
+   - Set **Respond** to `Immediately` or `When Last Node Finishes` (or add a **Respond to Webhook** node for a custom JSON confirmation).
+
+3. **Normalize fields in a Code node:**
+   - Read incoming fields from `$json.query` (`guestName`, `guestTier`, `songRequest`, `guestEmail`, `plusOnes`, `toastNote`, `passCode`).
+   - Format `receivedAtSAST` using `Africa/Johannesburg` (`en-ZA`), compute `isVipPriority` (`guestTier === "Royal Table"` or `"ROYAL COURT VIP"`), and pass the normalized object forward.
+
+4. **Route with an IF node & store records:**
+   - Branch VIP vs. standard guests with an **IF** node.
+   - Save records to your `golden_chapter_rsvps` Data Table / database / sheet, and optionally add notification nodes (email, WhatsApp, or Slack) for VIP arrivals.
+
+5. **Test, switch to Production URL, and activate:**
+   - Use `/webhook-test/6a904fe5-c165-4557-b993-aacb8a8b9008` in `index.html` with **Listen for test event** active in n8n to inspect test payloads.
+   - Once verified, point `N8N_WEBHOOK_URL` to your n8n `/webhook/...` production URL (using a public/hosted n8n URL if testing from `https://vip-gala-birthday.vercel.app/`), save, and toggle the workflow **Active / Published**.
+
 > **Live Deployment Note:** While `N8N_WEBHOOK_URL` points to `http://localhost:5678`, public visitors on [https://vip-gala-birthday.vercel.app/](https://vip-gala-birthday.vercel.app/) will see a friendly offline notice on RSVP submission until `n8n` is exposed via a public URL or tunnel.
 
 ---
